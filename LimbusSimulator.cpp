@@ -5,10 +5,10 @@
 #include "Identities/MaoFaust.h"
 #include "Identities/MaoRyoshu.h"
 #include "Identities/MaoOutis.h"
-#include "Identities/SiMeursault.h"
-#include "Identities/SiRodion.h"
+#include "Identities/WuYiSang.h"
+#include "Identities/DrifterSinclair.h"
 #include "Identities/LordHongLu.h"
-#include "Identities/WCorpYiSang.h"
+#include "Identities/XiChunIshmael.h"
 
 int main()
 {
@@ -19,12 +19,12 @@ int main()
 	ids.emplace_back(std::make_unique<MaoRyoshu>());
 	ids.emplace_back(std::make_unique<MaoOutis>());
 
-	ids.emplace_back(std::make_unique<SiMeursault>());
-	ids.emplace_back(std::make_unique<SiRodion>());
+	ids.emplace_back(std::make_unique<WuYiSang>());
+	ids.emplace_back(std::make_unique<DrifterSinclair>());
 
 	ids.emplace_back(std::make_unique<LordHongLu>());
 
-	ids.emplace_back(std::make_unique<WCorpYiSang>(4));
+	ids.emplace_back(std::make_unique<XiChunIshmael>());
 
 	Simulation sim(std::move(ids));
 	sim.run(30, 10000);

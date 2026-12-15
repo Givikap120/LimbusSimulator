@@ -75,6 +75,7 @@ void MaoFaust::takeTurn(Dummy* dummy)
 	{
 		// Win the counter clash and one Assist Defense clash.
 		useBottomSkillAsCounter(dummy);
+		resolveClash();
 		useSkill3(dummy, true);
 		return;
 	}

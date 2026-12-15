@@ -60,6 +60,12 @@
     <ClCompile Include="Effects\Shadowskulk.cpp">
       <Filter>Source Files\Effects</Filter>
     </ClCompile>
+    <ClCompile Include="Effects\WuEffects.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\Swig.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
     <ClCompile Include="Effects\StriderMao.cpp">
       <Filter>Source Files\Effects</Filter>
     </ClCompile>
@@ -81,10 +87,19 @@
     <ClCompile Include="Identities\SiMeursault.cpp">
       <Filter>Source Files\Identities</Filter>
     </ClCompile>
+    <ClCompile Include="Identities\WuYiSang.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
     <ClCompile Include="Identities\SiRodion.cpp">
       <Filter>Source Files\Identities</Filter>
     </ClCompile>
+    <ClCompile Include="Identities\DrifterSinclair.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
     <ClCompile Include="Identities\WCorpYiSang.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
+    <ClCompile Include="Identities\XiChunIshmael.cpp">
       <Filter>Source Files\Identities</Filter>
     </ClCompile>
     <ClCompile Include="LimbusSimulator.cpp">
@@ -143,6 +158,12 @@
     <ClInclude Include="Effects\Shadowskulk.h">
       <Filter>Header Files\Effects</Filter>
     </ClInclude>
+    <ClInclude Include="Effects\WuEffects.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\Swig.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
     <ClInclude Include="Effects\StriderMao.h">
       <Filter>Header Files\Effects</Filter>
     </ClInclude>
@@ -164,10 +185,19 @@
     <ClInclude Include="Identities\SiMeursault.h">
       <Filter>Header Files\Identities</Filter>
     </ClInclude>
+    <ClInclude Include="Identities\WuYiSang.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
     <ClInclude Include="Identities\SiRodion.h">
       <Filter>Header Files\Identities</Filter>
     </ClInclude>
+    <ClInclude Include="Identities\DrifterSinclair.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
     <ClInclude Include="Identities\WCorpYiSang.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
+    <ClInclude Include="Identities\XiChunIshmael.h">
       <Filter>Header Files\Identities</Filter>
     </ClInclude>
     <ClInclude Include="RandomUtils.h">

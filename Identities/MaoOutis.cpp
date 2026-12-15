@@ -52,9 +52,15 @@ void MaoOutis::useCounter(Dummy* dummy)
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
 }
 
+int MaoOutis::plannedClashes() const
+{
+	// Only the counter clashes.
+	return skills.bottomSkill == SkillId::Skill1 && skills.topSkill == SkillId::Skill1 ? 1 : 0;
+}
+
 void MaoOutis::takeTurn(Dummy* dummy)
 {
-	if (skills.bottomSkill == SkillId::Skill1 && skills.topSkill == SkillId::Skill1)
+	if (plannedClashes())
 		useBottomSkillAsCounter(dummy);
 	else if (skills.bottomSkill >= skills.topSkill) useBottomSkill(dummy);
 	else useTopSkill(dummy);

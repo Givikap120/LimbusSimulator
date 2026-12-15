@@ -15,5 +15,6 @@ protected:
 public:
 	MaoOutis();
 
+	int plannedClashes() const override;
 	void takeTurn(Dummy* dummy) override;
 };

@@ -1,5 +1,24 @@
 #include "Identity.h"
 
+void Identity::changeSP(int amount)
+{
+	sp = std::clamp(sp + amount, -45, 45);
+}
+
+bool Identity::rollHeads() const
+{
+	return RandomUtils::getInt(1, 100) <= 50 + sp;
+}
+
+void Identity::resolveClash()
+{
+	if (remainingClashes == 0) return;
+
+	// Each assigned clash is won in one exchange, before attack coins roll.
+	--remainingClashes;
+	changeSP(10);
+}
+
 void Identity::initSpeed()
 {
 	int hasteAmount = getEffectPotency(EffectId::Haste);
@@ -9,6 +28,8 @@ void Identity::initSpeed()
 
 void Identity::useSkill(SkillId skillId, Dummy* dummy)
 {
+	if (skillId != SkillId::SkillNone) resolveClash();
+
 	switch (skillId)
 	{
 	case SkillId::SkillNone:
@@ -43,6 +64,7 @@ void Identity::useBottomSkill(Dummy* dummy)
 void Identity::useBottomSkillAsCounter(Dummy* dummy)
 {
 	usingCounter = true;
+	resolveClash();
 	useCounter(dummy);
 	usingCounter = false;
 	++counterUsed;
@@ -52,6 +74,8 @@ void Identity::useBottomSkillAsCounter(Dummy* dummy)
 void Identity::reset()
 {
 	resetEffects();
+	sp = 0;
+	remainingClashes = 0;
 	currentSpeed = 0;
 	skills = SkillRotation();
 	skill1used = skill2used = skill3used = counterUsed = 0;

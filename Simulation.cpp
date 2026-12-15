@@ -21,6 +21,23 @@ void Simulation::runTurn()
 		id->handleTurnStart();
 	dummy.handleEffectTurnStart();
 
+	// Reserve enemy attacks before sorting so speed cannot change who clashes.
+	int available = 7;
+	for (auto* id : ids)
+	{
+		if (id->canYieldClash()) continue;
+		int clashes = std::min(available, id->plannedClashes());
+		id->assignClashes(clashes);
+		available -= clashes;
+	}
+	for (auto* id : ids)
+	{
+		if (!id->canYieldClash()) continue;
+		int clashes = std::min(available, id->plannedClashes());
+		id->assignClashes(clashes);
+		available -= clashes;
+	}
+
 	std::stable_sort(ids.begin(), ids.end(), [](Identity* a, Identity* b) {
 		return a->currentSpeed > b->currentSpeed;
 		});
@@ -48,6 +65,7 @@ void Simulation::run(int turns, int batches)
 	{
 		dummy.reset();
 		for (auto* id : ids) id->reset();
+		for (auto* id : ids) id->onEncounterStart(ids);
 
 		for (int j = 0; j < turns; ++j)
 			runTurn();

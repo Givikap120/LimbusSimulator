@@ -16,6 +16,7 @@ protected:
 public:
 	MaoFaust();
 
+	int plannedClashes() const override { return turns >= 2 ? 2 : 1; }
 	void takeTurn(Dummy* dummy) override;
 	void handleTurnEnd() override;
 	void reset() override;

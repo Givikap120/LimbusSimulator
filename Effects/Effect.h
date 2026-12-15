@@ -19,7 +19,10 @@ enum class EffectId
 	Charge,
 	DimensionalRift,
 	RamblingMan,
-	Shadowskulk
+	Shadowskulk,
+	StriderWu,
+	Linebreaker,
+	Swig
 };
 
 class Effect

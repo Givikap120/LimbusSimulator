@@ -11,6 +11,8 @@ class Identity : public Unit
 	int skill2used = 0;
 	int skill3used = 0;
 	int counterUsed = 0;
+	int sp = 0;
+	int remainingClashes = 0;
 
 protected:
 	const char* name = "Identity";
@@ -18,6 +20,8 @@ protected:
 	int maxSpeedBase = 0;
 
 	void initSpeed();
+	void resolveClash();
+	bool rollHeads() const;
 
 	virtual void useSkill1(Dummy* dummy) = 0;
 	virtual void useSkill2(Dummy* dummy) = 0;
@@ -35,6 +39,13 @@ public:
 	const char* getName() const { return name; }
 	int getActions() const { return skill1used + skill2used + skill3used + counterUsed; }
 
+	int getSP() const { return sp; }
+	void changeSP(int amount);
+	virtual int plannedClashes() const { return 1; }
+	virtual bool canYieldClash() const { return false; }
+	void assignClashes(int amount) { remainingClashes = amount; }
+
+	virtual void onEncounterStart(const std::vector<Identity*>& ids) {}
 	virtual void setupTeam(const std::vector<Identity*>& ids) {}
 	virtual void reset();
 

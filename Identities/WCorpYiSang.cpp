@@ -54,7 +54,7 @@ void WCorpYiSang::useSkill3(Dummy* dummy)
 	for (int i = 0; i < 2; ++i)
 	{
 		dummy->takeAttack(this);
-		if (RandomUtils::getInt(1, 100) <= 95) // Heads at 45 SP
+		if (rollHeads())
 			dummy->inflictEffect<Rupture>(1, 0);
 	}
 

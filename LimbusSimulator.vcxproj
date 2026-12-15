@@ -138,6 +138,8 @@
     <ClCompile Include="Effects\Rupture.cpp" />
     <ClCompile Include="Effects\SerpentArm.cpp" />
     <ClCompile Include="Effects\Shadowskulk.cpp" />
+    <ClCompile Include="Effects\WuEffects.cpp" />
+    <ClCompile Include="Effects\Swig.cpp" />
     <ClCompile Include="Effects\StriderMao.cpp" />
     <ClCompile Include="Identities\LordHongLu.cpp" />
     <ClCompile Include="Identities\MaoFaust.cpp" />
@@ -145,8 +147,11 @@
     <ClCompile Include="Identities\MaoRyoshu.cpp" />
     <ClCompile Include="Identities\SiGregor.cpp" />
     <ClCompile Include="Identities\SiMeursault.cpp" />
+    <ClCompile Include="Identities\WuYiSang.cpp" />
     <ClCompile Include="Identities\SiRodion.cpp" />
+    <ClCompile Include="Identities\DrifterSinclair.cpp" />
     <ClCompile Include="Identities\WCorpYiSang.cpp" />
+    <ClCompile Include="Identities\XiChunIshmael.cpp" />
     <ClCompile Include="LimbusSimulator.cpp" />
     <ClCompile Include="RandomUtils.cpp" />
     <ClCompile Include="Simulation.cpp" />
@@ -167,6 +172,8 @@
     <ClInclude Include="Effects\Rupture.h" />
     <ClInclude Include="Effects\SerpentArm.h" />
     <ClInclude Include="Effects\Shadowskulk.h" />
+    <ClInclude Include="Effects\WuEffects.h" />
+    <ClInclude Include="Effects\Swig.h" />
     <ClInclude Include="Effects\StriderMao.h" />
     <ClInclude Include="Identities\LordHongLu.h" />
     <ClInclude Include="Identities\MaoFaust.h" />
@@ -174,8 +181,11 @@
     <ClInclude Include="Identities\MaoRyoshu.h" />
     <ClInclude Include="Identities\SiGregor.h" />
     <ClInclude Include="Identities\SiMeursault.h" />
+    <ClInclude Include="Identities\WuYiSang.h" />
     <ClInclude Include="Identities\SiRodion.h" />
+    <ClInclude Include="Identities\DrifterSinclair.h" />
     <ClInclude Include="Identities\WCorpYiSang.h" />
+    <ClInclude Include="Identities\XiChunIshmael.h" />
     <ClInclude Include="RandomUtils.h" />
     <ClInclude Include="Simulation.h" />
     <ClInclude Include="SkillRotation.h" />
