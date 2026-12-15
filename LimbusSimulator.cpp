@@ -17,6 +17,9 @@ int main()
 	ids.emplace_back(std::make_unique<MaoRyoshu>());
 	ids.emplace_back(std::make_unique<MaoOutis>());
 
+	ids.emplace_back(std::make_unique<SiGregor>());
+	ids.emplace_back(std::make_unique<SiRodion>());
+
 	Simulation sim(std::move(ids));
 	sim.run(10, 10000);
 

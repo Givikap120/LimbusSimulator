@@ -136,7 +136,11 @@
     <ClCompile Include="LimbusSimulator.cpp" />
     <ClCompile Include="MaoFaust.cpp" />
     <ClCompile Include="MaoOutis.cpp" />
+    <ClCompile Include="SiGregor.cpp" />
+    <ClCompile Include="SiRodion.cpp" />
     <ClCompile Include="Poise.cpp" />
+    <ClCompile Include="SerpentArm.cpp" />
+    <ClCompile Include="DeathriteVenom.cpp" />
     <ClCompile Include="MaoRyoshu.cpp" />
     <ClCompile Include="RandomUtils.cpp" />
     <ClCompile Include="Rupture.cpp" />
@@ -153,7 +157,11 @@
     <ClInclude Include="Unit.h" />
     <ClInclude Include="MaoFaust.h" />
     <ClInclude Include="MaoOutis.h" />
+    <ClInclude Include="SiGregor.h" />
+    <ClInclude Include="SiRodion.h" />
     <ClInclude Include="Poise.h" />
+    <ClInclude Include="SerpentArm.h" />
+    <ClInclude Include="DeathriteVenom.h" />
     <ClInclude Include="MaoRyoshu.h" />
     <ClInclude Include="RandomUtils.h" />
     <ClInclude Include="Rupture.h" />

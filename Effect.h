@@ -11,6 +11,9 @@ enum class EffectId
 	Rupture,
 	Haste,
 	StriderMao,
+	Poise,
+	SerpentArm,
+	DeathriteVenom
 };
 
 class Effect
