@@ -2,12 +2,13 @@
 
 #include "Simulation.h"
 
-#include "MaoFaust.h"
-#include "MaoRyoshu.h"
-#include "MaoOutis.h"
-#include "SiGregor.h"
-#include "SiRodion.h"
-#include "LordHongLu.h"
+#include "Identities/MaoFaust.h"
+#include "Identities/MaoRyoshu.h"
+#include "Identities/MaoOutis.h"
+#include "Identities/SiGregor.h"
+#include "Identities/SiRodion.h"
+#include "Identities/LordHongLu.h"
+#include "Identities/WCorpYiSang.h"
 
 int main()
 {
@@ -22,6 +23,8 @@ int main()
 	ids.emplace_back(std::make_unique<SiRodion>());
 
 	ids.emplace_back(std::make_unique<LordHongLu>());
+
+	ids.emplace_back(std::make_unique<WCorpYiSang>(4));
 
 	Simulation sim(std::move(ids));
 	sim.run(10, 10000);

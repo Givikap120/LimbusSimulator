@@ -1,6 +1,6 @@
 #include "Poise.h"
-#include "Unit.h"
-#include "RandomUtils.h"
+#include "../UnitsBase/Unit.h"
+#include "../RandomUtils.h"
 
 Poise::Poise(int potency, int count, bool nextTurn)
 {

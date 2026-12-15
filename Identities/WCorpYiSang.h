@@ -1,11 +1,11 @@
 #pragma once
 
-#include "Heishou.h"
+#include "../UnitsBase/Identity.h"
 
-class MaoFaust : public Heishou
+class WCorpYiSang : public Identity
 {
-	int turns = 0;
-	void useSkill3(Dummy* dummy, bool enhanced);
+	int turn = 0;
+	int passiveFromTurn;
 
 protected:
 	void useSkill1(Dummy* dummy) override;
@@ -14,9 +14,9 @@ protected:
 	void useCounter(Dummy* dummy) override;
 
 public:
-	MaoFaust();
-
-	void takeTurn(Dummy* dummy) override;
+	explicit WCorpYiSang(int passiveFromTurn = 4);
+	void handleTurnStart() override;
 	void handleTurnEnd() override;
+	void takeTurn(Dummy* dummy) override;
 	void reset() override;
 };

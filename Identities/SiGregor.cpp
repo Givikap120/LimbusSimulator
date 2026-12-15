@@ -1,18 +1,18 @@
-#include "SiRodion.h"
+#include "SiGregor.h"
 
-#include "Rupture.h"
-#include "Poise.h"
-#include "SerpentArm.h"
-#include "DeathriteVenom.h"
+#include "../Effects/Rupture.h"
+#include "../Effects/Poise.h"
+#include "../Effects/SerpentArm.h"
+#include "../Effects/DeathriteVenom.h"
 
-SiRodion::SiRodion()
+SiGregor::SiGregor()
 {
-	name = "Si Rodion";
+	name = "Si Gregor";
 	minSpeedBase = 3;
 	maxSpeedBase = 7;
 }
 
-void SiRodion::useSkill1(Dummy* dummy)
+void SiGregor::useSkill1(Dummy* dummy)
 {
 	SerpentArm::onSkillUse(this, dummy);
 	inflictEffect<Poise>(0, 2);
@@ -20,53 +20,51 @@ void SiRodion::useSkill1(Dummy* dummy)
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
 	if (criticalHit && getEffectCount(EffectId::SerpentArm))
-		dummy->inflictEffect<Rupture>(2, 0);
+		dummy->inflictEffect<Rupture>(0, 1);
 }
 
-void SiRodion::useSkill2(Dummy* dummy)
+void SiGregor::useSkill2(Dummy* dummy)
 {
 	SerpentArm::onSkillUse(this, dummy);
 	dummy->inflictEffect<Rupture>(0, 2); // clash win
 	inflictEffect<Poise>(0, 2);
 
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
-	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
+	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
 
 	for (int i = 0; i < 2; ++i)
 	{
-		dummy->takeAttack(this);
+		dummy->takeAttackAndInflictEffect<Rupture>(this, 2, 0);
 		dummy->inflictEffect<DeathriteVenom>();
 		if (criticalHit) inflictEffect<SerpentArm>(1);
 		if (i == 1 || !Poise::spendForReuse(this)) break;
 	}
 }
 
-void SiRodion::useSkill3(Dummy* dummy)
+void SiGregor::useSkill3(Dummy* dummy)
 {
 	SerpentArm::onSkillUse(this, dummy);
 	inflictEffect<SerpentArm>(3);
-	if (!unopposed) dummy->inflictEffect<Rupture>(0, 1); // clash win
+	if (!unopposed && dummy->getEffectPotency(EffectId::Rupture) >= 5)
+		inflictEffect<Poise>(5, 0);
 
 	dummy->takeAttack(this);
-	inflictEffect<Poise>(0, 2);
-	dummy->takeAttack(this);
-	inflictEffect<Poise>(2, 0);
-
-	for (int i = 0; i < 3; ++i)
+	DeathriteVenom::reduce(dummy, 2);
+	if (criticalHit)
 	{
-		dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
-		if (!criticalHit) break;
-		DeathriteVenom::reduce(dummy, 1);
+		DeathriteVenom::reduce(dummy, 3);
+		dummy->inflictEffect<Rupture>(0, 2);
 	}
+	dummy->inflictEffect<DeathriteVenom>();
 }
 
-void SiRodion::useCounter(Dummy* dummy)
+void SiGregor::useCounter(Dummy* dummy)
 {
 	// Si defense is a guard.
 	inflictEffect<SerpentArm>(3, true);
 }
 
-void SiRodion::takeTurn(Dummy* dummy)
+void SiGregor::takeTurn(Dummy* dummy)
 {
 	if (skills.bottomSkill >= skills.topSkill) useBottomSkill(dummy);
 	else useTopSkill(dummy);

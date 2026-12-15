@@ -2,7 +2,7 @@
 
 #include <algorithm>
 #include "Haste.h"
-#include "Unit.h"
+#include "../UnitsBase/Unit.h"
 
 StriderMao::StriderMao()
 {

@@ -59,5 +59,6 @@ void Simulation::run(int turns, int batches)
 
 	for (auto* id : ids)
 		std::cout << id->getName() << ": Count " << dummy.getCountDelta(id) / totalTurns
-			<< ", Potency " << dummy.getPotencyApplied(id) / totalTurns << '\n';
+			<< ", Potency " << dummy.getPotencyApplied(id) / totalTurns
+			<< ", Procs " << dummy.getRuptureProcs(id) / totalTurns << '\n';
 }

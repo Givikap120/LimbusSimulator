@@ -1,10 +1,10 @@
 #include "MaoFaust.h"
 
-#include "Rupture.h"
-#include "DeathriteHaste.h"
-#include "StriderMao.h"
-#include "Haste.h"
-#include "Poise.h"
+#include "../Effects/Rupture.h"
+#include "../Effects/DeathriteHaste.h"
+#include "../Effects/StriderMao.h"
+#include "../Effects/Haste.h"
+#include "../Effects/Poise.h"
 
 MaoFaust::MaoFaust()
 {

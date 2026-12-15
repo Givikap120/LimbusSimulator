@@ -15,7 +15,10 @@ enum class EffectId
 	SerpentArm,
 	DeathriteVenom,
 	UnrelentingStorm,
-	HeishouBolus
+	HeishouBolus,
+	Charge,
+	DimensionalRift,
+	RamblingMan
 };
 
 class Effect
@@ -31,6 +34,8 @@ public:
 
 	virtual void onFirstApplication() {}
 	void activate() { nextTurn = false; }
+	virtual void triggerOnTurnStart(Unit* target) {}
+	virtual void triggerAfterHit(Unit* source, Unit* target) {}
 	virtual bool triggerBeforeHit(Unit* source, Unit* target) { return false; }
 	virtual bool triggerOnHit(Unit* source, Unit* target) { return false; }
 	virtual bool triggerOnAttack(Unit* source, Unit* target) { return false; }

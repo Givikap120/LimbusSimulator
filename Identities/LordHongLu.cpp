@@ -1,9 +1,9 @@
 #include "LordHongLu.h"
 
-#include "Heishou.h"
-#include "HeishouEffects.h"
-#include "Poise.h"
-#include "Rupture.h"
+#include "../UnitsBase/Heishou.h"
+#include "../Effects/HeishouEffects.h"
+#include "../Effects/Poise.h"
+#include "../Effects/Rupture.h"
 
 LordHongLu::LordHongLu()
 {

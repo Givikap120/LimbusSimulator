@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Heishou.h"
+#include "../UnitsBase/Heishou.h"
 
 class MaoOutis :
     public Heishou

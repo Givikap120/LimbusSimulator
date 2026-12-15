@@ -62,36 +62,28 @@ void Unit::triggerEffectsOnAttack(Unit* target)
 
 void Unit::handleEffectTurnStart()
 {
-	std::vector<EffectId> toRemove;
-
 	for (auto& [id, effect] : effectsNextTurn)
 	{
 		effect->activate();
-		toRemove.push_back(id);
-
-		if (effects.contains(id))
-		{
-			effects[id]->combine(effect.get());
-		}
-		else
-		{
-			effects[id] = std::move(effect);
-		}
+		if (effects.contains(id)) effects[id]->combine(effect.get());
+		else effects[id] = std::move(effect);
 	}
+	effectsNextTurn.clear();
 
-	for (auto& id : toRemove)
-		effectsNextTurn.erase(id);
+	// Callbacks can add effects and rehash the map.
+	std::vector<Effect*> active;
+	for (auto& [id, effect] : effects) active.push_back(effect.get());
+	for (auto* effect : active) effect->triggerOnTurnStart(this);
 }
 
 void Unit::handleEffectTurnEnd()
 {
-	std::vector<EffectId> toRemove;
+	std::vector<Effect*> active;
+	for (auto& [id, effect] : effects) active.push_back(effect.get());
 
-	for (auto& [id, effect] : effects)
+	for (auto* effect : active)
 	{
 		if (effect->triggerOnTurnEnd(this))
-			toRemove.push_back(id);
+			effects.erase(effect->getId());
 	}
-
-	for (auto id : toRemove) effects.erase(id);
 }

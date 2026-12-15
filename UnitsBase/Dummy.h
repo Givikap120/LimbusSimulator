@@ -11,6 +11,7 @@ class Dummy : public Unit
 {
 	std::unordered_map<Identity*, int64_t> countDelta;
 	std::unordered_map<Identity*, int64_t> potencyApplied;
+	std::unordered_map<Identity*, int64_t> ruptureProcs;
 	Identity* attacker = nullptr;
 	int beforeCount = 0;
 
@@ -31,5 +32,6 @@ public:
 	void startAttackRecord(Identity* id);
 	void stopAttackRecord(Identity* id);
 	int64_t getPotencyApplied(Identity* id) const { return potencyApplied.at(id); }
+	int64_t getRuptureProcs(Identity* id) const { return ruptureProcs.at(id); }
 	int64_t getCountDelta(Identity* id) const { return countDelta.at(id); }
 };

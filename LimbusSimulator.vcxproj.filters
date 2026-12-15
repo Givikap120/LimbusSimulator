@@ -1,126 +1,183 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
-    </Filter>
-    <Filter Include="Header Files">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
-    </Filter>
-    <Filter Include="Resource Files">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
-    </Filter>
-    <Filter Include="Header Files\Identities">
-      <UniqueIdentifier>{f41ee3ad-be48-4712-b05f-e6cd6587623c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\Identities">
-      <UniqueIdentifier>{2fff6354-8c66-47e1-9e40-fafa346c3e81}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Header Files\Effects">
-      <UniqueIdentifier>{3b91eb4a-ccf7-4c55-a067-99c5d1dabc5e}</UniqueIdentifier>
+      <UniqueIdentifier>{5713B7DE-4BC6-5FA7-8506-B92E14614E6F}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Effects">
-      <UniqueIdentifier>{6d378a8e-a8c0-4b6f-a712-52687265118a}</UniqueIdentifier>
+      <UniqueIdentifier>{E8F891FB-9317-5480-8148-E2619FF31620}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\UnitsBase">
-      <UniqueIdentifier>{022a510c-d7bc-4807-b264-0379296122f2}</UniqueIdentifier>
+    <Filter Include="Source Files\Identities">
+      <UniqueIdentifier>{DCA68F88-6E54-58B0-A5DA-F714378C2EA4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\UnitsBase">
-      <UniqueIdentifier>{fd0e973c-cb41-48c0-93a5-ffe4be89680d}</UniqueIdentifier>
+      <UniqueIdentifier>{7CEA5B96-BEB7-510B-B465-41914AD984D1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{66AAFD8E-3E70-51D5-9AA5-BCBECF716AF1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Effects">
+      <UniqueIdentifier>{DC767A02-1804-59CE-9933-8234E5C12E2E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Identities">
+      <UniqueIdentifier>{8B422EC2-C20F-520B-80FB-0891F43EC3E5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\UnitsBase">
+      <UniqueIdentifier>{6CA948BD-051A-5B97-BC6D-C230FD01CD93}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="LimbusSimulator.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Effects\Charge.cpp">
+      <Filter>Source Files\Effects</Filter>
     </ClCompile>
-    <ClCompile Include="Simulation.cpp">
+    <ClCompile Include="Effects\DeathriteHaste.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\DeathriteVenom.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\DimensionShredder.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\Effect.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\Haste.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\HeishouEffects.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\Poise.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\Rupture.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\SerpentArm.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Effects\StriderMao.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
+    <ClCompile Include="Identities\LordHongLu.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
+    <ClCompile Include="Identities\MaoFaust.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
+    <ClCompile Include="Identities\MaoOutis.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
+    <ClCompile Include="Identities\MaoRyoshu.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
+    <ClCompile Include="Identities\SiGregor.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
+    <ClCompile Include="Identities\SiRodion.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
+    <ClCompile Include="Identities\WCorpYiSang.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
+    <ClCompile Include="LimbusSimulator.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="RandomUtils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="MaoRyoshu.cpp">
-      <Filter>Source Files\Identities</Filter>
+    <ClCompile Include="Simulation.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="SkillRotation.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Effect.cpp">
-      <Filter>Source Files\Effects</Filter>
-    </ClCompile>
-    <ClCompile Include="DeathriteHaste.cpp">
-      <Filter>Source Files\Effects</Filter>
-    </ClCompile>
-    <ClCompile Include="Rupture.cpp">
-      <Filter>Source Files\Effects</Filter>
-    </ClCompile>
-    <ClCompile Include="StriderMao.cpp">
-      <Filter>Source Files\Effects</Filter>
-    </ClCompile>
-    <ClCompile Include="Haste.cpp">
-      <Filter>Source Files\Effects</Filter>
-    </ClCompile>
-    <ClCompile Include="MaoOutis.cpp">
-      <Filter>Source Files\Identities</Filter>
-    </ClCompile>
-    <ClCompile Include="Dummy.cpp">
+    <ClCompile Include="UnitsBase\Dummy.cpp">
       <Filter>Source Files\UnitsBase</Filter>
     </ClCompile>
-    <ClCompile Include="Unit.cpp">
+    <ClCompile Include="UnitsBase\Identity.cpp">
       <Filter>Source Files\UnitsBase</Filter>
     </ClCompile>
-    <ClCompile Include="Identity.cpp">
+    <ClCompile Include="UnitsBase\Unit.cpp">
       <Filter>Source Files\UnitsBase</Filter>
-    </ClCompile>
-    <ClCompile Include="MaoFaust.cpp">
-      <Filter>Source Files\Identities</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Simulation.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Effects\Charge.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\DeathriteHaste.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\DeathriteVenom.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\DimensionShredder.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\Effect.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\Haste.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\HeishouEffects.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\Poise.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\Rupture.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\SerpentArm.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\StriderMao.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Identities\LordHongLu.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
+    <ClInclude Include="Identities\MaoFaust.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
+    <ClInclude Include="Identities\MaoOutis.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
+    <ClInclude Include="Identities\MaoRyoshu.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
+    <ClInclude Include="Identities\SiGregor.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
+    <ClInclude Include="Identities\SiRodion.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
+    <ClInclude Include="Identities\WCorpYiSang.h">
+      <Filter>Header Files\Identities</Filter>
     </ClInclude>
     <ClInclude Include="RandomUtils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="MaoRyoshu.h">
-      <Filter>Header Files\Identities</Filter>
+    <ClInclude Include="Simulation.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SkillRotation.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Effect.h">
-      <Filter>Header Files\Effects</Filter>
-    </ClInclude>
-    <ClInclude Include="DeathriteHaste.h">
-      <Filter>Header Files\Effects</Filter>
-    </ClInclude>
-    <ClInclude Include="Rupture.h">
-      <Filter>Header Files\Effects</Filter>
-    </ClInclude>
-    <ClInclude Include="Haste.h">
-      <Filter>Header Files\Effects</Filter>
-    </ClInclude>
-    <ClInclude Include="StriderMao.h">
-      <Filter>Header Files\Effects</Filter>
-    </ClInclude>
-    <ClInclude Include="MaoOutis.h">
-      <Filter>Header Files\Identities</Filter>
-    </ClInclude>
-    <ClInclude Include="Identity.h">
+    <ClInclude Include="UnitsBase\Dummy.h">
       <Filter>Header Files\UnitsBase</Filter>
     </ClInclude>
-    <ClInclude Include="Dummy.h">
+    <ClInclude Include="UnitsBase\Heishou.h">
       <Filter>Header Files\UnitsBase</Filter>
     </ClInclude>
-    <ClInclude Include="Unit.h">
+    <ClInclude Include="UnitsBase\Identity.h">
       <Filter>Header Files\UnitsBase</Filter>
     </ClInclude>
-    <ClInclude Include="MaoFaust.h">
-      <Filter>Header Files\Identities</Filter>
+    <ClInclude Include="UnitsBase\Unit.h">
+      <Filter>Header Files\UnitsBase</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

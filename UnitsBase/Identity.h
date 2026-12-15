@@ -2,8 +2,8 @@
 
 #include "Unit.h"
 #include "Dummy.h"
-#include "RandomUtils.h"
-#include "SkillRotation.h"
+#include "../RandomUtils.h"
+#include "../SkillRotation.h"
 
 class Identity : public Unit
 {
@@ -38,7 +38,7 @@ public:
 	virtual void setupTeam(const std::vector<Identity*>& ids) {}
 	virtual void reset();
 
-	void handleTurnStart();
+	virtual void handleTurnStart();
 	virtual void handleTurnEnd();
 
 	virtual void takeTurn(Dummy* dummy) = 0;

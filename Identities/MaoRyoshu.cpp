@@ -1,9 +1,9 @@
 #include "MaoRyoshu.h"
 
-#include "Rupture.h"
-#include "DeathriteHaste.h"
-#include "StriderMao.h"
-#include "Haste.h"
+#include "../Effects/Rupture.h"
+#include "../Effects/DeathriteHaste.h"
+#include "../Effects/StriderMao.h"
+#include "../Effects/Haste.h"
 
 MaoRyoshu::MaoRyoshu()
 {

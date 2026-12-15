@@ -1,9 +1,8 @@
 #pragma once
 
-#include "Heishou.h"
+#include "../UnitsBase/Heishou.h"
 
-class SiGregor :
-    public Heishou
+class MaoRyoshu : public Heishou
 {
 protected:
 
@@ -13,7 +12,7 @@ protected:
 	void useCounter(Dummy* dummy) override;
 
 public:
-	SiGregor();
+	MaoRyoshu();
 
 	void takeTurn(Dummy* dummy) override;
 };

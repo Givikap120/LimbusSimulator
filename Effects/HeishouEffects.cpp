@@ -1,7 +1,7 @@
 #include "HeishouEffects.h"
-#include "MaoOutis.h"
-#include "SiGregor.h"
-#include "SiRodion.h"
+#include "../Identities/MaoOutis.h"
+#include "../Identities/SiGregor.h"
+#include "../Identities/SiRodion.h"
 #include "Rupture.h"
 #include "Poise.h"
 

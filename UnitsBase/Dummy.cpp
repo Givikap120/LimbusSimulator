@@ -3,7 +3,17 @@
 
 void Dummy::onEffectApplied(EffectId id, int potency, int count, Identity* owner)
 {
-	if (id != EffectId::Rupture || !attacker) return;
+	if (id != EffectId::Rupture) return;
+	if (!attacker)
+	{
+		// Delayed applications occur outside the attack record.
+		if (owner)
+		{
+			countDelta[owner] += count;
+			potencyApplied[owner] += potency;
+		}
+		return;
+	}
 
 	potencyApplied[owner ? owner : attacker] += potency;
 	if (!owner || owner == attacker) return;
@@ -16,17 +26,24 @@ void Dummy::onEffectApplied(EffectId id, int potency, int count, Identity* owner
 void Dummy::takeAttack(Identity* source)
 {
 	source->triggerEffectsOnAttack(this);
+	// Only a stack already present when the coin lands can proc.
+	if (getEffectCount(EffectId::Rupture) > 0) ++ruptureProcs[source];
+
 	triggerEffectsOnHit(source);
+	for (auto& [id, effect] : source->effects)
+		effect->triggerAfterHit(source, this);
 }
 
 void Dummy::startRun(const std::vector<Identity*>& ids)
 {
 	countDelta.clear();
 	potencyApplied.clear();
+	ruptureProcs.clear();
 	for (auto* id : ids)
 	{
 		countDelta[id] = 0;
 		potencyApplied[id] = 0;
+		ruptureProcs[id] = 0;
 	}
 }
 
