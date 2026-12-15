@@ -4,9 +4,6 @@
 
 class Heishou : public Identity
 {
-protected:
-	bool unopposed = false;
-
 public:
 	void assistWithSkill3(Dummy* dummy, Identity* caller)
 	{

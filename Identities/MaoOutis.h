@@ -5,6 +5,8 @@
 class MaoOutis :
     public Heishou
 {
+	bool usesCounter() const;
+
 protected:
 
 	void useSkill1(Dummy* dummy) override;

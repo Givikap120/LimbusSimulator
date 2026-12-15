@@ -22,7 +22,7 @@ void MaoOutis::useSkill1(Dummy* dummy)
 
 void MaoOutis::useSkill2(Dummy* dummy)
 {
-	dummy->inflictEffect<Rupture>(0, 1); // unopposed
+	if (unopposed) dummy->inflictEffect<Rupture>(0, 1);
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
 	inflictEffect<Haste>(1);
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
@@ -32,7 +32,7 @@ void MaoOutis::useSkill3(Dummy* dummy)
 {
 	inflictEffect<StriderMao>();
 
-	dummy->inflictEffect<Rupture>(0, 2); // unopposed
+	if (unopposed) dummy->inflictEffect<Rupture>(0, 2);
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
 	dummy->inflictEffect<DeathriteHaste>(this);
 
@@ -52,15 +52,19 @@ void MaoOutis::useCounter(Dummy* dummy)
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
 }
 
+bool MaoOutis::usesCounter() const
+{
+	return skills.bottomSkill == SkillId::Skill1 && skills.topSkill == SkillId::Skill1;
+}
+
 int MaoOutis::plannedClashes() const
 {
-	// Only the counter clashes.
-	return skills.bottomSkill == SkillId::Skill1 && skills.topSkill == SkillId::Skill1 ? 1 : 0;
+	return getSP() < 45 || usesCounter() ? 1 : 0;
 }
 
 void MaoOutis::takeTurn(Dummy* dummy)
 {
-	if (plannedClashes())
+	if (usesCounter())
 		useBottomSkillAsCounter(dummy);
 	else if (skills.bottomSkill >= skills.topSkill) useBottomSkill(dummy);
 	else useTopSkill(dummy);

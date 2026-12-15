@@ -1,4 +1,5 @@
 #include "MaoFaust.h"
+#include "MaoOutis.h"
 
 #include "../Effects/Rupture.h"
 #include "../Effects/DeathriteHaste.h"
@@ -13,9 +14,26 @@ MaoFaust::MaoFaust()
 	maxSpeedBase = 7;
 }
 
+void MaoFaust::setupTeam(const std::vector<Identity*>& ids)
+{
+	outis = nullptr;
+	for (auto* id : ids)
+	{
+		outis = dynamic_cast<MaoOutis*>(id);
+		if (outis) break;
+	}
+}
+
+int MaoFaust::plannedClashes() const
+{
+	// Regular attack on turns 1-2, then Assist Defense plus a spare counter clash.
+	if (turns < 2 || (outis && outis->plannedClashes())) return 1;
+	return 2;
+}
+
 void MaoFaust::useSkill1(Dummy* dummy)
 {
-	dummy->inflictEffect<Rupture>(0, 1); // clash win
+	if (!unopposed) dummy->inflictEffect<Rupture>(0, 1); // clash win
 
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
@@ -27,7 +45,7 @@ void MaoFaust::useSkill2(Dummy* dummy)
 {
 	inflictEffect<Haste>(2);
 
-	dummy->inflictEffect<Rupture>(0, 1); // clash win
+	if (!unopposed) dummy->inflictEffect<Rupture>(0, 1); // clash win
 
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
@@ -73,16 +91,19 @@ void MaoFaust::takeTurn(Dummy* dummy)
 {
 	if (turns >= 2)
 	{
-		// Win the counter clash and one Assist Defense clash.
-		useBottomSkillAsCounter(dummy);
-		resolveClash();
-		useSkill3(dummy, true);
+		// Assist Defense is granted at combat start even if the counter never fires.
+		useBottomSkillAsCounter(dummy, 1);
+		if (hasClash())
+		{
+			resolveClash();
+			useSkill3(dummy, true);
+		}
 		return;
 	}
 
-	if (skills.bottomSkill == SkillId::Skill3) useBottomSkill(dummy);
-	else if (skills.topSkill == SkillId::Skill3) useTopSkill(dummy);
-	else if (!getEffectCount(EffectId::StriderMao)) useBottomSkillAsCounter(dummy);
+	if (!outis && !getEffectCount(EffectId::StriderMao)
+		&& skills.bottomSkill != SkillId::Skill3 && skills.topSkill != SkillId::Skill3)
+		useBottomSkillAsCounter(dummy);
 	else if (skills.bottomSkill >= skills.topSkill) useBottomSkill(dummy);
 	else useTopSkill(dummy);
 }

@@ -2,8 +2,11 @@
 
 #include "../UnitsBase/Heishou.h"
 
+class MaoOutis;
+
 class MaoFaust : public Heishou
 {
+	const MaoOutis* outis = nullptr;
 	int turns = 0;
 	void useSkill3(Dummy* dummy, bool enhanced);
 
@@ -16,7 +19,8 @@ protected:
 public:
 	MaoFaust();
 
-	int plannedClashes() const override { return turns >= 2 ? 2 : 1; }
+	void setupTeam(const std::vector<Identity*>& ids) override;
+	int plannedClashes() const override;
 	void takeTurn(Dummy* dummy) override;
 	void handleTurnEnd() override;
 	void reset() override;

@@ -18,7 +18,6 @@ protected:
 
 public:
 	DrifterSinclair();
-	bool canYieldClash() const override { return true; }
 	void takeTurn(Dummy* dummy) override;
 	void handleTurnEnd() override;
 	void reset() override;

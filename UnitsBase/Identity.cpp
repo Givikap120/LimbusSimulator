@@ -12,7 +12,8 @@ bool Identity::rollHeads() const
 
 void Identity::resolveClash()
 {
-	if (remainingClashes == 0) return;
+	unopposed = !hasClash();
+	if (unopposed) return;
 
 	// Each assigned clash is won in one exchange, before attack coins roll.
 	--remainingClashes;
@@ -61,13 +62,17 @@ void Identity::useBottomSkill(Dummy* dummy)
 	skills.removeBottomSkill();
 }
 
-void Identity::useBottomSkillAsCounter(Dummy* dummy)
+void Identity::useBottomSkillAsCounter(Dummy* dummy, int reservedClashes)
 {
-	usingCounter = true;
-	resolveClash();
-	useCounter(dummy);
-	usingCounter = false;
-	++counterUsed;
+	// A counter still occupies the card when no attack targets it.
+	if (remainingClashes > reservedClashes)
+	{
+		usingCounter = true;
+		resolveClash();
+		useCounter(dummy);
+		usingCounter = false;
+		++counterUsed;
+	}
 	skills.removeBottomSkill();
 }
 
@@ -75,6 +80,7 @@ void Identity::reset()
 {
 	resetEffects();
 	sp = 0;
+	unopposed = false;
 	remainingClashes = 0;
 	currentSpeed = 0;
 	skills = SkillRotation();

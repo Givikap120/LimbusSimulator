@@ -22,17 +22,10 @@ void Simulation::runTurn()
 	dummy.handleEffectTurnStart();
 
 	// Reserve enemy attacks before sorting so speed cannot change who clashes.
-	int available = 7;
+	constexpr int enemyAttacks = 7;
+	int available = enemyAttacks;
 	for (auto* id : ids)
 	{
-		if (id->canYieldClash()) continue;
-		int clashes = std::min(available, id->plannedClashes());
-		id->assignClashes(clashes);
-		available -= clashes;
-	}
-	for (auto* id : ids)
-	{
-		if (!id->canYieldClash()) continue;
 		int clashes = std::min(available, id->plannedClashes());
 		id->assignClashes(clashes);
 		available -= clashes;

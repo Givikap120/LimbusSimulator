@@ -20,6 +20,7 @@ protected:
 	int maxSpeedBase = 0;
 
 	void initSpeed();
+	bool unopposed = false;
 	void resolveClash();
 	bool rollHeads() const;
 
@@ -32,7 +33,7 @@ protected:
 
 	void useTopSkill(Dummy* dummy);
 	void useBottomSkill(Dummy* dummy);
-	void useBottomSkillAsCounter(Dummy* dummy);
+	void useBottomSkillAsCounter(Dummy* dummy, int reservedClashes = 0);
 
 public:
 	SkillRotation skills;
@@ -42,7 +43,7 @@ public:
 	int getSP() const { return sp; }
 	void changeSP(int amount);
 	virtual int plannedClashes() const { return 1; }
-	virtual bool canYieldClash() const { return false; }
+	bool hasClash() const { return remainingClashes > 0; }
 	void assignClashes(int amount) { remainingClashes = amount; }
 
 	virtual void onEncounterStart(const std::vector<Identity*>& ids) {}
