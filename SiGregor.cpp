@@ -45,7 +45,7 @@ void SiGregor::useSkill3(Dummy* dummy)
 {
 	SerpentArm::onSkillUse(this, dummy);
 	inflictEffect<SerpentArm>(3);
-	if (dummy->getEffectPotency(EffectId::Rupture) >= 5)
+	if (!unopposed && dummy->getEffectPotency(EffectId::Rupture) >= 5)
 		inflictEffect<Poise>(5, 0);
 
 	dummy->takeAttack(this);

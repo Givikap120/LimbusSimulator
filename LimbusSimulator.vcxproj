@@ -138,6 +138,8 @@
     <ClCompile Include="MaoOutis.cpp" />
     <ClCompile Include="SiGregor.cpp" />
     <ClCompile Include="SiRodion.cpp" />
+    <ClCompile Include="LordHongLu.cpp" />
+    <ClCompile Include="HeishouEffects.cpp" />
     <ClCompile Include="Poise.cpp" />
     <ClCompile Include="SerpentArm.cpp" />
     <ClCompile Include="DeathriteVenom.cpp" />
@@ -159,6 +161,9 @@
     <ClInclude Include="MaoOutis.h" />
     <ClInclude Include="SiGregor.h" />
     <ClInclude Include="SiRodion.h" />
+    <ClInclude Include="LordHongLu.h" />
+    <ClInclude Include="HeishouEffects.h" />
+    <ClInclude Include="Heishou.h" />
     <ClInclude Include="Poise.h" />
     <ClInclude Include="SerpentArm.h" />
     <ClInclude Include="DeathriteVenom.h" />

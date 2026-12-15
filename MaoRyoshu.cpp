@@ -38,7 +38,7 @@ void MaoRyoshu::useSkill3(Dummy* dummy)
 {
 	inflictEffect<StriderMao>();
 
-	dummy->inflictEffect<Rupture>(0, 2); // clash win
+	if (!unopposed) dummy->inflictEffect<Rupture>(0, 2); // clash win
 
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
 	dummy->inflictEffect<DeathriteHaste>(this);

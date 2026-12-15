@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Identity.h"
+#include "Heishou.h"
 
-class MaoFaust : public Identity
+class MaoFaust : public Heishou
 {
 	int turns = 0;
 	void useSkill3(Dummy* dummy, bool enhanced);

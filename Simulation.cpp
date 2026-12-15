@@ -41,6 +41,7 @@ void Simulation::run(int turns, int batches)
 {
 	auto ids = getIds();
 	dummy.startRun(ids);
+	for (auto* id : ids) id->setupTeam(ids);
 	if (turns <= 0 || batches <= 0 || ids.empty()) return;
 
 	for (int i = 0; i < batches; ++i)

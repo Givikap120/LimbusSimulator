@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Identity.h"
+#include "Heishou.h"
 
-class MaoRyoshu : public Identity
+class MaoRyoshu : public Heishou
 {
 protected:
 

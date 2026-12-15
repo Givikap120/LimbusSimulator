@@ -45,7 +45,7 @@ void SiRodion::useSkill3(Dummy* dummy)
 {
 	SerpentArm::onSkillUse(this, dummy);
 	inflictEffect<SerpentArm>(3);
-	dummy->inflictEffect<Rupture>(0, 1); // clash win
+	if (!unopposed) dummy->inflictEffect<Rupture>(0, 1); // clash win
 
 	dummy->takeAttack(this);
 	inflictEffect<Poise>(0, 2);

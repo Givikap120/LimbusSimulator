@@ -35,6 +35,7 @@ public:
 	const char* getName() const { return name; }
 	int getActions() const { return skill1used + skill2used + skill3used + counterUsed; }
 
+	virtual void setupTeam(const std::vector<Identity*>& ids) {}
 	virtual void reset();
 
 	void handleTurnStart();

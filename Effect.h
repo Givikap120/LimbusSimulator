@@ -13,7 +13,9 @@ enum class EffectId
 	StriderMao,
 	Poise,
 	SerpentArm,
-	DeathriteVenom
+	DeathriteVenom,
+	UnrelentingStorm,
+	HeishouBolus
 };
 
 class Effect

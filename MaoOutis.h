@@ -1,9 +1,9 @@
 #pragma once
 
-#include "Identity.h"
+#include "Heishou.h"
 
 class MaoOutis :
-    public Identity
+    public Heishou
 {
 protected:
 

@@ -45,7 +45,7 @@ void MaoFaust::useSkill3(Dummy* dummy, bool enhanced)
 
 	inflictEffect<StriderMao>();
 
-	dummy->inflictEffect<Rupture>(0, 2); // clash win
+	if (!unopposed) dummy->inflictEffect<Rupture>(0, 2); // clash win
 
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
 	if (enhanced) dummy->inflictEffect<DeathriteFissure>();

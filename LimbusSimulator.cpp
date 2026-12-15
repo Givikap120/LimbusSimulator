@@ -7,6 +7,7 @@
 #include "MaoOutis.h"
 #include "SiGregor.h"
 #include "SiRodion.h"
+#include "LordHongLu.h"
 
 int main()
 {
@@ -19,6 +20,8 @@ int main()
 
 	ids.emplace_back(std::make_unique<SiGregor>());
 	ids.emplace_back(std::make_unique<SiRodion>());
+
+	ids.emplace_back(std::make_unique<LordHongLu>());
 
 	Simulation sim(std::move(ids));
 	sim.run(10, 10000);
