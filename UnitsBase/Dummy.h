@@ -12,9 +12,11 @@ class Dummy : public Unit
 	std::unordered_map<Identity*, int64_t> countDelta;
 	std::unordered_map<Identity*, int64_t> potencyApplied;
 	std::unordered_map<Identity*, int64_t> ruptureProcs;
+	std::vector<Identity*> team;
 	Identity* attacker = nullptr;
 	int beforeCount = 0;
 
+	void notifyEffectReduced(EffectId effect, int amount) override;
 	void onEffectApplied(EffectId id, int potency, int count, Identity* owner) override;
 
 public:

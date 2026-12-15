@@ -57,6 +57,9 @@
     <ClCompile Include="Effects\SerpentArm.cpp">
       <Filter>Source Files\Effects</Filter>
     </ClCompile>
+    <ClCompile Include="Effects\Shadowskulk.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
     <ClCompile Include="Effects\StriderMao.cpp">
       <Filter>Source Files\Effects</Filter>
     </ClCompile>
@@ -73,6 +76,9 @@
       <Filter>Source Files\Identities</Filter>
     </ClCompile>
     <ClCompile Include="Identities\SiGregor.cpp">
+      <Filter>Source Files\Identities</Filter>
+    </ClCompile>
+    <ClCompile Include="Identities\SiMeursault.cpp">
       <Filter>Source Files\Identities</Filter>
     </ClCompile>
     <ClCompile Include="Identities\SiRodion.cpp">
@@ -134,6 +140,9 @@
     <ClInclude Include="Effects\SerpentArm.h">
       <Filter>Header Files\Effects</Filter>
     </ClInclude>
+    <ClInclude Include="Effects\Shadowskulk.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
     <ClInclude Include="Effects\StriderMao.h">
       <Filter>Header Files\Effects</Filter>
     </ClInclude>
@@ -150,6 +159,9 @@
       <Filter>Header Files\Identities</Filter>
     </ClInclude>
     <ClInclude Include="Identities\SiGregor.h">
+      <Filter>Header Files\Identities</Filter>
+    </ClInclude>
+    <ClInclude Include="Identities\SiMeursault.h">
       <Filter>Header Files\Identities</Filter>
     </ClInclude>
     <ClInclude Include="Identities\SiRodion.h">

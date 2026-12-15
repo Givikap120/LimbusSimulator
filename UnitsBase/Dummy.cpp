@@ -23,6 +23,13 @@ void Dummy::onEffectApplied(EffectId id, int potency, int count, Identity* owner
 	countDelta[owner] += count;
 }
 
+void Dummy::notifyEffectReduced(EffectId effect, int amount)
+{
+	for (auto* ally : team)
+		for (auto& [id, status] : ally->effects)
+			status->onEffectReduced(effect, amount);
+}
+
 void Dummy::takeAttack(Identity* source)
 {
 	source->triggerEffectsOnAttack(this);
@@ -36,6 +43,7 @@ void Dummy::takeAttack(Identity* source)
 
 void Dummy::startRun(const std::vector<Identity*>& ids)
 {
+	team = ids;
 	countDelta.clear();
 	potencyApplied.clear();
 	ruptureProcs.clear();

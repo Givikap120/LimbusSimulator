@@ -13,6 +13,7 @@ protected:
 	virtual void onEffectApplied(EffectId id, int potency, int count, Identity* owner) {}
 
 public:
+	virtual void notifyEffectReduced(EffectId effect, int amount) {}
 	virtual ~Unit() = default;
 	bool criticalHit = false;
 	bool usingCounter = false;

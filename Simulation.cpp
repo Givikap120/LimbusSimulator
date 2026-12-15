@@ -57,8 +57,28 @@ void Simulation::run(int turns, int batches)
 	std::cout << "Average Rupture contribution per turn\n";
 	std::cout << std::fixed << std::setprecision(2);
 
+	int64_t totalCount = 0;
+	int64_t totalPotency = 0;
+	int64_t totalProcs = 0;
+
+	auto printRow = [totalTurns](const char* name, int64_t count, int64_t potency, int64_t procs)
+	{
+		std::cout << name << ": Count " << count / totalTurns
+			<< ", Potency " << potency / totalTurns
+			<< ", Procs " << procs / totalTurns << '\n';
+	};
+
 	for (auto* id : ids)
-		std::cout << id->getName() << ": Count " << dummy.getCountDelta(id) / totalTurns
-			<< ", Potency " << dummy.getPotencyApplied(id) / totalTurns
-			<< ", Procs " << dummy.getRuptureProcs(id) / totalTurns << '\n';
+	{
+		auto count = dummy.getCountDelta(id);
+		auto potency = dummy.getPotencyApplied(id);
+		auto procs = dummy.getRuptureProcs(id);
+
+		totalCount += count;
+		totalPotency += potency;
+		totalProcs += procs;
+		printRow(id->getName(), count, potency, procs);
+	}
+
+	printRow("Total", totalCount, totalPotency, totalProcs);
 }

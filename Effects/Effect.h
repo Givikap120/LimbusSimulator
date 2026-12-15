@@ -18,7 +18,8 @@ enum class EffectId
 	HeishouBolus,
 	Charge,
 	DimensionalRift,
-	RamblingMan
+	RamblingMan,
+	Shadowskulk
 };
 
 class Effect
@@ -32,6 +33,7 @@ protected:
 
 public:
 
+	virtual void onEffectReduced(EffectId effect, int amount) {}
 	virtual void onFirstApplication() {}
 	void activate() { nextTurn = false; }
 	virtual void triggerOnTurnStart(Unit* target) {}

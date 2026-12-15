@@ -14,6 +14,8 @@ void DeathriteVenom::reduce(Unit* target, int amount)
 	if (it == target->effects.end()) return;
 
 	auto* venom = static_cast<DeathriteVenom*>(it->second.get());
+	if (amount > venom->count) amount = venom->count;
+	target->notifyEffectReduced(EffectId::DeathriteVenom, amount);
 	venom->count -= amount;
 	if (venom->count <= 0) target->effects.erase(it);
 }
@@ -22,5 +24,6 @@ bool DeathriteVenom::triggerBeforeHit(Unit* source, Unit* target)
 {
 	if (!source->criticalHit || !target->getEffectCount(EffectId::Rupture)) return false;
 
+	target->notifyEffectReduced(id, 1);
 	return consumeCount();
 }
