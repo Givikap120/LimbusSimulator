@@ -13,6 +13,7 @@ class Identity : public Unit
 	int counterUsed = 0;
 
 protected:
+	const char* name = "Identity";
 	int minSpeedBase = 0;
 	int maxSpeedBase = 0;
 
@@ -31,14 +32,15 @@ protected:
 
 public:
 	SkillRotation skills;
+	const char* getName() const { return name; }
+	int getActions() const { return skill1used + skill2used + skill3used + counterUsed; }
 
 	virtual void reset();
 
 	void handleTurnStart();
-	void handleTurnEnd();
+	virtual void handleTurnEnd();
 
 	virtual void takeTurn(Dummy* dummy) = 0;
-	
+
 	virtual ~Identity() = default;
 };
-

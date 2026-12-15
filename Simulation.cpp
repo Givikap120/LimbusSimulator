@@ -1,5 +1,6 @@
 #include "Simulation.h"
 
+#include <iomanip>
 #include <iostream>
 
 std::vector<Identity*> Simulation::getIds()
@@ -20,7 +21,7 @@ void Simulation::runTurn()
 		id->handleTurnStart();
 	dummy.handleEffectTurnStart();
 
-	std::sort(ids.begin(), ids.end(), [](Identity* a, Identity* b) {
+	std::stable_sort(ids.begin(), ids.end(), [](Identity* a, Identity* b) {
 		return a->currentSpeed > b->currentSpeed;
 		});
 
@@ -38,19 +39,24 @@ void Simulation::runTurn()
 
 void Simulation::run(int turns, int batches)
 {
+	auto ids = getIds();
+	dummy.startRun(ids);
+	if (turns <= 0 || batches <= 0 || ids.empty()) return;
+
 	for (int i = 0; i < batches; ++i)
 	{
-		for (int j = 0; j < turns; ++j)
-		{
-			runTurn();
-		}
-
 		dummy.reset();
+		for (auto* id : ids) id->reset();
 
-		for (auto& id : getIds())
-			id->resetEffects();
+		for (int j = 0; j < turns; ++j)
+			runTurn();
 	}
 
-	std::cout << "Total Rupture count delta: " << dummy.getTurnRuptureCount() << '\n';
-	std::cout << "Average Rupture count per turn: " << static_cast<double>(dummy.getTurnRuptureCount()) / (turns * batches) << '\n';
+	double totalTurns = static_cast<double>(turns) * batches;
+	std::cout << "Average Rupture contribution per turn\n";
+	std::cout << std::fixed << std::setprecision(2);
+
+	for (auto* id : ids)
+		std::cout << id->getName() << ": Count " << dummy.getCountDelta(id) / totalTurns
+			<< ", Potency " << dummy.getPotencyApplied(id) / totalTurns << '\n';
 }

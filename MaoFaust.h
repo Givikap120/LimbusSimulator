@@ -1,14 +1,13 @@
 #pragma once
+
 #include "Identity.h"
 
-
-class MaoFaust :
-    public Identity
+class MaoFaust : public Identity
 {
 	int turns = 0;
+	void useSkill3(Dummy* dummy, bool enhanced);
 
 protected:
-
 	void useSkill1(Dummy* dummy) override;
 	void useSkill2(Dummy* dummy) override;
 	void useSkill3(Dummy* dummy) override;
@@ -18,6 +17,6 @@ public:
 	MaoFaust();
 
 	void takeTurn(Dummy* dummy) override;
+	void handleTurnEnd() override;
 	void reset() override;
 };
-

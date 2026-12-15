@@ -1,15 +1,20 @@
 #pragma once
 
+#include <cstdint>
+#include <unordered_map>
+#include <vector>
 #include "Unit.h"
 
 class Identity;
 
 class Dummy : public Unit
 {
-	int64_t turnRuptureCount = 0;
-	std::unordered_map<Identity*, int64_t> turnRuptureCountById;
+	std::unordered_map<Identity*, int64_t> countDelta;
+	std::unordered_map<Identity*, int64_t> potencyApplied;
+	Identity* attacker = nullptr;
+	int beforeCount = 0;
 
-	int beforeAttackRuptureCount = 0;
+	void onEffectApplied(EffectId id, int potency, int count, Identity* owner) override;
 
 public:
 	void takeAttack(Identity* source);
@@ -21,11 +26,10 @@ public:
 		inflictEffect<T>(std::forward<Args>(args)...);
 	}
 
+	void startRun(const std::vector<Identity*>& ids);
 	void reset();
-
 	void startAttackRecord(Identity* id);
 	void stopAttackRecord(Identity* id);
-
-	int64_t getTurnRuptureCount() const { return turnRuptureCount; }
+	int64_t getPotencyApplied(Identity* id) const { return potencyApplied.at(id); }
+	int64_t getCountDelta(Identity* id) const { return countDelta.at(id); }
 };
-

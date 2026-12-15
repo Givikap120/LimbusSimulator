@@ -4,9 +4,11 @@
 #include "DeathriteHaste.h"
 #include "StriderMao.h"
 #include "Haste.h"
+#include "Poise.h"
 
 MaoFaust::MaoFaust()
 {
+	name = "Mao Faust";
 	minSpeedBase = 4;
 	maxSpeedBase = 7;
 }
@@ -33,12 +35,21 @@ void MaoFaust::useSkill2(Dummy* dummy)
 
 void MaoFaust::useSkill3(Dummy* dummy)
 {
+	useSkill3(dummy, false);
+}
+
+void MaoFaust::useSkill3(Dummy* dummy, bool enhanced)
+{
+	if (enhanced && currentSpeed >= 10)
+		inflictEffect<Poise>(20, std::max(0, 4 - getEffectCount(EffectId::Poise)));
+
 	inflictEffect<StriderMao>();
 
 	dummy->inflictEffect<Rupture>(0, 2); // clash win
 
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
-	dummy->inflictEffect<DeathriteHaste>();
+	if (enhanced) dummy->inflictEffect<DeathriteFissure>();
+	dummy->inflictEffect<DeathriteHaste>(this);
 
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 3, 0);
@@ -46,38 +57,42 @@ void MaoFaust::useSkill3(Dummy* dummy)
 	if (currentSpeed >= 10)
 	{
 		dummy->takeAttackAndInflictEffect<Rupture>(this, 3, 0);
-		dummy->inflictEffect<DeathriteHaste>();
+		if (enhanced) dummy->inflictEffect<DeathriteFissure>();
+		dummy->inflictEffect<DeathriteHaste>(this);
 	}
 }
 
 void MaoFaust::useCounter(Dummy* dummy)
 {
-	bool hasEnoughDeathriteHaste = dummy->getEffectCount(EffectId::DeathriteHaste) >= 2;
-	bool hasStriderMao = getEffectCount(EffectId::StriderMao) > 0;
-	bool canUsePassive = turns >= 2;
-
-	// Determine if should be unopposed or not
-	if (hasEnoughDeathriteHaste || (!hasStriderMao && !canUsePassive))
-	{
-		inflictEffect<StriderMao>();
-		dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
-		dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
-	}
-
-	if (canUsePassive) useSkill3(dummy);
+	inflictEffect<StriderMao>();
+	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
+	dummy->takeAttackAndInflictEffect<Rupture>(this, 1, 0);
 }
 
 void MaoFaust::takeTurn(Dummy* dummy)
 {
-	if (skills.bottomSkill == SkillId::Skill3)
+	if (turns >= 2)
 	{
-		if (currentSpeed >= 10) useBottomSkill(dummy);
-		else useBottomSkillAsCounter(dummy);
+		// Win the counter clash and one Assist Defense clash.
+		useBottomSkillAsCounter(dummy);
+		useSkill3(dummy, true);
+		return;
 	}
 
-	else useBottomSkillAsCounter(dummy);
+	if (skills.bottomSkill == SkillId::Skill3) useBottomSkill(dummy);
+	else if (skills.topSkill == SkillId::Skill3) useTopSkill(dummy);
+	else if (!getEffectCount(EffectId::StriderMao)) useBottomSkillAsCounter(dummy);
+	else if (skills.bottomSkill >= skills.topSkill) useBottomSkill(dummy);
+	else useTopSkill(dummy);
+}
 
+void MaoFaust::handleTurnEnd()
+{
 	++turns;
+	// Assume 10+ Tianjiu Star's Blade at the end of turn 3 and later.
+	if (turns >= 3) inflictEffect<Haste>(1);
+
+	Identity::handleTurnEnd();
 }
 
 void MaoFaust::reset()

@@ -17,4 +17,3 @@ public:
 
 	void takeTurn(Dummy* dummy) override;
 };
-

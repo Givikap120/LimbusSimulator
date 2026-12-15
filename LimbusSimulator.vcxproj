@@ -76,6 +76,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -90,6 +91,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -117,6 +119,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -133,6 +136,7 @@
     <ClCompile Include="LimbusSimulator.cpp" />
     <ClCompile Include="MaoFaust.cpp" />
     <ClCompile Include="MaoOutis.cpp" />
+    <ClCompile Include="Poise.cpp" />
     <ClCompile Include="MaoRyoshu.cpp" />
     <ClCompile Include="RandomUtils.cpp" />
     <ClCompile Include="Rupture.cpp" />
@@ -149,6 +153,7 @@
     <ClInclude Include="Unit.h" />
     <ClInclude Include="MaoFaust.h" />
     <ClInclude Include="MaoOutis.h" />
+    <ClInclude Include="Poise.h" />
     <ClInclude Include="MaoRyoshu.h" />
     <ClInclude Include="RandomUtils.h" />
     <ClInclude Include="Rupture.h" />

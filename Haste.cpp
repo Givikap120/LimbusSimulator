@@ -5,18 +5,12 @@
 Haste::Haste(int potency)
 {
 	id = EffectId::Haste;
-	this->potency = potency;
+	this->potency = std::min(10, potency);
 	nextTurn = true;
 }
 
 bool Haste::triggerOnTurnEnd(Unit* target)
 {
-	if (nextTurn)
-	{
-		nextTurn = false;
-		return false;
-	}
-
 	return true;
 }
 
@@ -25,5 +19,5 @@ void Haste::combine(Effect* other)
 	auto* otherEffect = dynamic_cast<Haste*>(other);
 	if (!otherEffect) return;
 
-	potency = std::max(potency, otherEffect->getPotency());
+	potency = std::min(10, potency + otherEffect->getPotency());
 }

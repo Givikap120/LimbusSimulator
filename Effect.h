@@ -6,10 +6,11 @@ class Unit;
 enum class EffectId
 {
 	None,
+	DeathriteHaste,
+	DeathriteFissure,
 	Rupture,
 	Haste,
 	StriderMao,
-	DeathriteHaste
 };
 
 class Effect
@@ -23,6 +24,9 @@ protected:
 
 public:
 
+	virtual void onFirstApplication() {}
+	void activate() { nextTurn = false; }
+	virtual bool triggerBeforeHit(Unit* source, Unit* target) { return false; }
 	virtual bool triggerOnHit(Unit* source, Unit* target) { return false; }
 	virtual bool triggerOnAttack(Unit* source, Unit* target) { return false; }
 	virtual bool triggerOnTurnEnd(Unit* target) { return false;  }
@@ -35,6 +39,3 @@ public:
 
 	virtual ~Effect() = default;
 };
-
-
-

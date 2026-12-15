@@ -7,7 +7,7 @@ class Rupture :
 public:
 	Rupture(int potency, int count);
 
+	void onFirstApplication() override;
 	bool triggerOnHit(Unit* source, Unit* target) override;
 	void combine(Effect* other) override;
 };
-

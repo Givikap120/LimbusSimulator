@@ -1,5 +1,6 @@
 #include "StriderMao.h"
 
+#include <algorithm>
 #include "Haste.h"
 #include "Unit.h"
 
@@ -8,17 +9,11 @@ StriderMao::StriderMao()
 	id = EffectId::StriderMao;
 	potency = 1;
 	count = 3;
-	nextTurn = true;
+	nextTurn = false;
 }
 
 bool StriderMao::triggerOnTurnEnd(Unit* target)
 {
-	if (nextTurn)
-	{
-		nextTurn = false;
-		return false;
-	}
-
 	if (count > 0)
 	{
 		target->inflictEffect<Haste>(5);
@@ -32,5 +27,5 @@ void StriderMao::combine(Effect* other)
 	auto* otherEffect = dynamic_cast<StriderMao*>(other);
 	if (!otherEffect) return;
 
-	count = std::max(potency, otherEffect->getCount());
+	count = std::min(3, count + otherEffect->getCount());
 }

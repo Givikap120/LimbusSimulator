@@ -3,14 +3,16 @@
 void Identity::initSpeed()
 {
 	int hasteAmount = getEffectPotency(EffectId::Haste);
-	int speedRoll = RandomUtils::getInt(minSpeedBase, maxSpeedBase);
-	currentSpeed = speedRoll + hasteAmount;
+	currentSpeed = RandomUtils::getInt(minSpeedBase, maxSpeedBase);
+	currentSpeed += hasteAmount;
 }
 
 void Identity::useSkill(SkillId skillId, Dummy* dummy)
 {
 	switch (skillId)
 	{
+	case SkillId::SkillNone:
+		break;
 	case SkillId::Skill1:
 		useSkill1(dummy);
 		++skill1used;
@@ -40,7 +42,9 @@ void Identity::useBottomSkill(Dummy* dummy)
 
 void Identity::useBottomSkillAsCounter(Dummy* dummy)
 {
+	usingCounter = true;
 	useCounter(dummy);
+	usingCounter = false;
 	++counterUsed;
 	skills.removeBottomSkill();
 }
@@ -48,6 +52,9 @@ void Identity::useBottomSkillAsCounter(Dummy* dummy)
 void Identity::reset()
 {
 	resetEffects();
+	currentSpeed = 0;
+	skills = SkillRotation();
+	skill1used = skill2used = skill3used = counterUsed = 0;
 }
 
 void Identity::handleTurnStart()

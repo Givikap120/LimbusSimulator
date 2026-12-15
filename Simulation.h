@@ -17,10 +17,10 @@ class Simulation
 
 public:
 	Simulation(std::vector<std::unique_ptr<Identity>> ids)
-		: idsStorage(std::move(ids)) 
+		: idsStorage(std::move(ids))
 	{
 	}
 
+	const Dummy& getDummy() const { return dummy; }
 	void run(int turns, int batches);
 };
-

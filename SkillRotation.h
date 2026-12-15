@@ -27,4 +27,3 @@ public:
 	void removeBottomSkill();
 	void removeTopSkill();
 };
-

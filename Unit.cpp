@@ -1,4 +1,5 @@
 #include "Unit.h"
+#include <vector>
 
 int Unit::getEffectCount(EffectId id) const
 {
@@ -22,20 +23,31 @@ void Unit::resetEffects()
 
 void Unit::triggerEffectsOnHit(Unit* source)
 {
-	std::vector<EffectId> toRemove;
+	// Snapshot active effects so a new application cannot invalidate iteration.
+	std::vector<Effect*> active;
+	active.reserve(effects.size());
+	for (auto& [id, effect] : effects)
+		active.push_back(effect.get());
 
-	for (auto& effect : effects)
+	for (auto& effect : active)
 	{
-		if (effect.second->triggerOnHit(source, this))
-			toRemove.push_back(effect.first);
+		if (effect->triggerBeforeHit(source, this))
+		{
+			effects.erase(effect->getId());
+			effect = nullptr;
+		}
 	}
 
-	for (auto& id : toRemove)
-		effects.erase(id);
+	for (auto* effect : active)
+	{
+		if (effect && effect->triggerOnHit(source, this))
+			effects.erase(effect->getId());
+	}
 }
 
 void Unit::triggerEffectsOnAttack(Unit* target)
 {
+	criticalHit = false;
 	std::vector<EffectId> toRemove;
 
 	for (auto& effect : effects)
@@ -54,7 +66,7 @@ void Unit::handleEffectTurnStart()
 
 	for (auto& [id, effect] : effectsNextTurn)
 	{
-		if (effect->isNextTurn()) continue;
+		effect->activate();
 		toRemove.push_back(id);
 
 		if (effects.contains(id))
@@ -73,18 +85,13 @@ void Unit::handleEffectTurnStart()
 
 void Unit::handleEffectTurnEnd()
 {
-	handleEffectTurnEnd(effects);
-	handleEffectTurnEnd(effectsNextTurn);
-}
-
-void Unit::handleEffectTurnEnd(std::unordered_map<EffectId, std::unique_ptr<Effect>>& map)
-{
 	std::vector<EffectId> toRemove;
 
-	for (auto& [id, effect] : map)
+	for (auto& [id, effect] : effects)
 	{
 		if (effect->triggerOnTurnEnd(this))
 			toRemove.push_back(id);
 	}
-	for (auto& id : toRemove) map.erase(id);
+
+	for (auto id : toRemove) effects.erase(id);
 }

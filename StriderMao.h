@@ -9,4 +9,3 @@ public:
 	bool triggerOnTurnEnd(Unit* target) override;
 	void combine(Effect* other) override;
 };
-
