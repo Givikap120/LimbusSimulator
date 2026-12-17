@@ -54,6 +54,10 @@ void Simulation::run(int turns, int batches)
 	for (auto* id : ids) id->setupTeam(ids);
 	if (turns <= 0 || batches <= 0 || ids.empty()) return;
 
+	int64_t totalBreaks = 0;
+	int64_t finalCount = 0;
+	int64_t finalPotency = 0;
+
 	for (int i = 0; i < batches; ++i)
 	{
 		dummy.reset();
@@ -62,6 +66,10 @@ void Simulation::run(int turns, int batches)
 
 		for (int j = 0; j < turns; ++j)
 			runTurn();
+
+		totalBreaks += dummy.getRuptureBreaks();
+		finalCount += dummy.getEffectCount(EffectId::Rupture);
+		finalPotency += std::min(dummy.getEffectPotency(EffectId::Rupture), 100);
 	}
 
 	double totalTurns = static_cast<double>(turns) * batches;
@@ -92,4 +100,10 @@ void Simulation::run(int turns, int batches)
 	}
 
 	printRow("Total", totalCount, totalPotency, totalProcs);
+
+	double runs = batches;
+	std::cout << "\nAverage per " << turns << "-turn run\n"
+		<< "Rupture Count breaks: " << totalBreaks / runs << '\n'
+		<< "Final Rupture stack: Count " << finalCount / runs
+		<< ", Potency " << finalPotency / runs << '\n';
 }

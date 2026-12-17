@@ -15,6 +15,7 @@ class Dummy : public Unit
 	std::vector<Identity*> team;
 	Identity* attacker = nullptr;
 	int beforeCount = 0;
+	int ruptureBreaks = 0;
 
 	void notifyEffectReduced(EffectId effect, int amount) override;
 	void onEffectApplied(EffectId id, int potency, int count, Identity* owner) override;
@@ -33,6 +34,7 @@ public:
 	void reset();
 	void startAttackRecord(Identity* id);
 	void stopAttackRecord(Identity* id);
+	int getRuptureBreaks() const { return ruptureBreaks; }
 	int64_t getPotencyApplied(Identity* id) const { return potencyApplied.at(id); }
 	int64_t getRuptureProcs(Identity* id) const { return ruptureProcs.at(id); }
 	int64_t getCountDelta(Identity* id) const { return countDelta.at(id); }

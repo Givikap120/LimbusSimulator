@@ -34,9 +34,14 @@ void Dummy::takeAttack(Identity* source)
 {
 	source->triggerEffectsOnAttack(this);
 	// Only a stack already present when the coin lands can proc.
-	if (getEffectCount(EffectId::Rupture) > 0) ++ruptureProcs[source];
+	int count = getEffectCount(EffectId::Rupture);
+	if (count > 0) ++ruptureProcs[source];
 
 	triggerEffectsOnHit(source);
+
+	// Check before the same coin can start a new stack.
+	if (count == 1 && getEffectCount(EffectId::Rupture) == 0) ++ruptureBreaks;
+
 	for (auto& [id, effect] : source->effects)
 		effect->triggerAfterHit(source, this);
 }
@@ -58,6 +63,7 @@ void Dummy::startRun(const std::vector<Identity*>& ids)
 void Dummy::reset()
 {
 	resetEffects();
+	ruptureBreaks = 0;
 	attacker = nullptr;
 }
 
