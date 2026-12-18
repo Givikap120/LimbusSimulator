@@ -1,4 +1,5 @@
 #include "WuYiSang.h"
+#include "../Effects/Charge.h"
 #include "XiChunIshmael.h"
 
 #include "../Effects/DimensionShredder.h"
@@ -6,9 +7,11 @@
 #include "../Effects/Rupture.h"
 #include "../Effects/WuEffects.h"
 
-WuYiSang::WuYiSang(int passiveFromTurn) : passiveFromTurn(passiveFromTurn)
+WuYiSang::WuYiSang(int passiveFromTurn, int startingCharge)
+	: passiveFromTurn(passiveFromTurn), startingCharge(startingCharge)
 {
 	name = "Wu Yi Sang";
+	affinities = { Sin::Sloth, Sin::Envy, Sin::Gluttony };
 	minSpeedBase = 4;
 	maxSpeedBase = 7;
 }
@@ -26,15 +29,16 @@ void WuYiSang::setupTeam(const std::vector<Identity*>& ids)
 void WuYiSang::reset()
 {
 	Identity::reset();
-	turn = 0;
+	if (startingCharge > 0) inflictEffect<Charge>(startingCharge);
 	inflictEffect<Linebreaker>();
 	linebreaker = static_cast<Linebreaker*>(effects.at(EffectId::Linebreaker).get());
 }
 
-void WuYiSang::handleTurnStart()
+bool WuYiSang::planEgo()
 {
-	if (++turn == passiveFromTurn) inflictEffect<RamblingMan>();
-	Identity::handleTurnStart();
+	if (passiveFromTurn <= 0 || getTurn() < passiveFromTurn - 1) return false;
+	if (getEffectCount(EffectId::RamblingMan)) return false;
+	return spendResources({ { Sin::Sloth, 3 }, { Sin::Gluttony, 3 } });
 }
 
 void WuYiSang::startAttack(Dummy* dummy)
@@ -96,6 +100,14 @@ void WuYiSang::useCounter(Dummy* dummy)
 
 void WuYiSang::takeTurn(Dummy* dummy)
 {
+	if (castingEgo)
+	{
+		useEgo(25);
+		startAttack(dummy);
+		RamblingMan::cast(this, dummy);
+		return;
+	}
+
 	if (skills.bottomSkill >= skills.topSkill) useBottomSkill(dummy);
 	else useTopSkill(dummy);
 }

@@ -131,6 +131,7 @@
     <ClCompile Include="Effects\DeathriteHaste.cpp" />
     <ClCompile Include="Effects\DeathriteVenom.cpp" />
     <ClCompile Include="Effects\DimensionShredder.cpp" />
+    <ClCompile Include="Effects\EgoEffects.cpp" />
     <ClCompile Include="Effects\Effect.cpp" />
     <ClCompile Include="Effects\Haste.cpp" />
     <ClCompile Include="Effects\HeishouEffects.cpp" />
@@ -165,6 +166,7 @@
     <ClInclude Include="Effects\DeathriteHaste.h" />
     <ClInclude Include="Effects\DeathriteVenom.h" />
     <ClInclude Include="Effects\DimensionShredder.h" />
+    <ClInclude Include="Effects\EgoEffects.h" />
     <ClInclude Include="Effects\Effect.h" />
     <ClInclude Include="Effects\Haste.h" />
     <ClInclude Include="Effects\HeishouEffects.h" />

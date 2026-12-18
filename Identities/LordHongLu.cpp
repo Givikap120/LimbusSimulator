@@ -8,6 +8,7 @@
 LordHongLu::LordHongLu()
 {
 	name = "Lord Hong Lu";
+	affinities = { Sin::Gloom, Sin::Gluttony, Sin::Pride };
 	minSpeedBase = 4;
 	maxSpeedBase = 8;
 }
@@ -23,6 +24,7 @@ void LordHongLu::setupTeam(const std::vector<Identity*>& ids)
 
 	// Leash-holder of All Heishou
 	int stacks = static_cast<int>(pack.size());
+	affinities = { Sin::Gloom, Sin::Gluttony, Sin::Pride };
 	minSpeedBase = 4 + std::min(2, stacks / 2);
 	maxSpeedBase = 8 + std::min(5, stacks);
 }

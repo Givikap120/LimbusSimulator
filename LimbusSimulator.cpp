@@ -9,6 +9,7 @@
 #include "Identities/DrifterSinclair.h"
 #include "Identities/LordHongLu.h"
 #include "Identities/XiChunIshmael.h"
+#include "Identities/SiMeursault.h"
 
 int main()
 {
@@ -19,7 +20,7 @@ int main()
 	ids.emplace_back(std::make_unique<MaoRyoshu>());
 	ids.emplace_back(std::make_unique<MaoOutis>());
 
-	ids.emplace_back(std::make_unique<WuYiSang>());
+	ids.emplace_back(std::make_unique<SiMeursault>());
 	ids.emplace_back(std::make_unique<DrifterSinclair>());
 
 	ids.emplace_back(std::make_unique<LordHongLu>());

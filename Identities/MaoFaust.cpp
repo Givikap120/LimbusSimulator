@@ -10,6 +10,7 @@
 MaoFaust::MaoFaust()
 {
 	name = "Mao Faust";
+	affinities = { Sin::Sloth, Sin::Pride, Sin::Gluttony };
 	minSpeedBase = 4;
 	maxSpeedBase = 7;
 }
@@ -27,7 +28,7 @@ void MaoFaust::setupTeam(const std::vector<Identity*>& ids)
 int MaoFaust::plannedClashes() const
 {
 	// Regular attack on turns 1-2, then Assist Defense plus a spare counter clash.
-	if (turns < 2 || (outis && outis->plannedClashes())) return 1;
+	if (getTurn() < 3 || (outis && outis->plannedClashes())) return 1;
 	return 2;
 }
 
@@ -89,7 +90,7 @@ void MaoFaust::useCounter(Dummy* dummy)
 
 void MaoFaust::takeTurn(Dummy* dummy)
 {
-	if (turns >= 2)
+	if (getTurn() >= 3)
 	{
 		// Assist Defense is granted at combat start even if the counter never fires.
 		useBottomSkillAsCounter(dummy, 1);
@@ -110,15 +111,8 @@ void MaoFaust::takeTurn(Dummy* dummy)
 
 void MaoFaust::handleTurnEnd()
 {
-	++turns;
 	// Assume 10+ Tianjiu Star's Blade at the end of turn 3 and later.
-	if (turns >= 3) inflictEffect<Haste>(1);
+	if (getTurn() >= 3) inflictEffect<Haste>(1);
 
 	Identity::handleTurnEnd();
-}
-
-void MaoFaust::reset()
-{
-	turns = 0;
-	Identity::reset();
 }

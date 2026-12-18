@@ -22,7 +22,7 @@ protected:
 	void useCounter(Dummy* dummy) override;
 
 public:
-	explicit XiChunIshmael(bool hasTearsOfTheTarnishedBloodEgo = true, double probabilityOfHigherOffenceLevel = 0.5);
+	explicit XiChunIshmael(bool hasTearsOfTheTarnishedBloodEgo = true, double probabilityOfHigherOffenceLevel = 0.0);
 	void onEncounterStart(const std::vector<Identity*>& ids) override;
 	void setupTeam(const std::vector<Identity*>& ids) override;
 	void handleTurnStart() override;

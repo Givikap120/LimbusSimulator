@@ -1,4 +1,5 @@
 #include "SiMeursault.h"
+#include "../Effects/EgoEffects.h"
 
 #include "SiGregor.h"
 #include "SiRodion.h"
@@ -8,9 +9,10 @@
 #include "../Effects/SerpentArm.h"
 #include "../Effects/Shadowskulk.h"
 
-SiMeursault::SiMeursault()
+SiMeursault::SiMeursault(bool useHollow) : useHollow(useHollow)
 {
 	name = "Si Meursault";
+	affinities = { Sin::Envy, Sin::Gluttony, Sin::Pride };
 	minSpeedBase = 4;
 	maxSpeedBase = 7;
 }
@@ -111,8 +113,20 @@ void SiMeursault::useCounter(Dummy* dummy)
 	inflictEffect<Poise>(4, 2);
 }
 
+bool SiMeursault::planEgo()
+{
+	return useHollow && getEffectCount(EffectId::Hollow) == 5;
+}
+
 void SiMeursault::takeTurn(Dummy* dummy)
 {
+	if (castingEgo)
+	{
+		useEgo(20);
+		static_cast<Hollow*>(effects.at(EffectId::Hollow).get())->cast(this, dummy);
+		return;
+	}
+
 	if (skills.bottomSkill >= skills.topSkill) useBottomSkill(dummy);
 	else useTopSkill(dummy);
 }
@@ -128,4 +142,5 @@ void SiMeursault::reset()
 {
 	Identity::reset();
 	inflictEffect<Shadowskulk>();
+	if (useHollow) inflictEffect<Hollow>();
 }

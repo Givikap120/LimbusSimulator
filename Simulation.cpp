@@ -2,6 +2,7 @@
 
 #include <iomanip>
 #include <iostream>
+#include "Effects/Rupture.h"
 
 std::vector<Identity*> Simulation::getIds()
 {
@@ -13,12 +14,12 @@ std::vector<Identity*> Simulation::getIds()
 	return ids;
 }
 
-void Simulation::runTurn()
+void Simulation::runTurn(int turn)
 {
 	std::vector<Identity*> ids = getIds();
 
 	for (auto& id : ids)
-		id->handleTurnStart();
+		id->beginTurn(turn, resources);
 	dummy.handleEffectTurnStart();
 
 	// Reserve enemy attacks before sorting so speed cannot change who clashes.
@@ -34,6 +35,8 @@ void Simulation::runTurn()
 	std::stable_sort(ids.begin(), ids.end(), [](Identity* a, Identity* b) {
 		return a->currentSpeed > b->currentSpeed;
 		});
+
+	dummy.inflictEffect<Rupture>(0, 10);
 
 	for (auto& id : ids)
 	{
@@ -60,16 +63,17 @@ void Simulation::run(int turns, int batches)
 
 	for (int i = 0; i < batches; ++i)
 	{
+		resources = startingResources;
 		dummy.reset();
 		for (auto* id : ids) id->reset();
 		for (auto* id : ids) id->onEncounterStart(ids);
 
-		for (int j = 0; j < turns; ++j)
-			runTurn();
+		for (int turn = 1; turn <= turns; ++turn)
+			runTurn(turn);
 
 		totalBreaks += dummy.getRuptureBreaks();
-		finalCount += dummy.getEffectCount(EffectId::Rupture);
-		finalPotency += std::min(dummy.getEffectPotency(EffectId::Rupture), 100);
+		finalCount += std::min(100, dummy.getEffectCount(EffectId::Rupture));
+		finalPotency += std::min(100, dummy.getEffectPotency(EffectId::Rupture));
 	}
 
 	double totalTurns = static_cast<double>(turns) * batches;

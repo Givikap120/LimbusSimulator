@@ -1,13 +1,15 @@
 #include "MaoOutis.h"
+#include "../Effects/EgoEffects.h"
 
 #include "../Effects/Rupture.h"
 #include "../Effects/DeathriteHaste.h"
 #include "../Effects/StriderMao.h"
 #include "../Effects/Haste.h"
 
-MaoOutis::MaoOutis()
+MaoOutis::MaoOutis(bool useEbonyStem) : useEbonyStem(useEbonyStem)
 {
 	name = "Mao Outis";
+	affinities = { Sin::Sloth, Sin::Gluttony, Sin::Gloom };
 	minSpeedBase = 4;
 	maxSpeedBase = 7;
 }
@@ -52,6 +54,12 @@ void MaoOutis::useCounter(Dummy* dummy)
 	dummy->takeAttackAndInflictEffect<Rupture>(this, 0, 1);
 }
 
+bool MaoOutis::planEgo()
+{
+	if (!useEbonyStem || getTurn() < 5 || getEffectCount(EffectId::EbonyStem)) return false;
+	return spendResources({ { Sin::Lust, 2 }, { Sin::Gluttony, 3 }, { Sin::Gloom, 1 }, { Sin::Pride, 4 } });
+}
+
 bool MaoOutis::usesCounter() const
 {
 	return skills.bottomSkill == SkillId::Skill1 && skills.topSkill == SkillId::Skill1;
@@ -59,11 +67,19 @@ bool MaoOutis::usesCounter() const
 
 int MaoOutis::plannedClashes() const
 {
-	return getSP() < 45 || usesCounter() ? 1 : 0;
+	return getSP() < 45 || (!castingEgo && usesCounter()) ? 1 : 0;
 }
 
 void MaoOutis::takeTurn(Dummy* dummy)
 {
+	if (castingEgo)
+	{
+		useEgo(20);
+		dummy->takeAttackAndInflictEffect<Rupture>(this, 2, 0);
+		inflictEffect<EbonyStem>(this, dummy);
+		return;
+	}
+
 	if (usesCounter())
 		useBottomSkillAsCounter(dummy);
 	else if (skills.bottomSkill >= skills.topSkill) useBottomSkill(dummy);

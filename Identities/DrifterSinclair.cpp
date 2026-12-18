@@ -8,6 +8,7 @@
 DrifterSinclair::DrifterSinclair()
 {
 	name = "Drifter Sinclair";
+	affinities = { Sin::Lust, Sin::Gluttony, Sin::Pride };
 	minSpeedBase = 4;
 	maxSpeedBase = 7;
 }

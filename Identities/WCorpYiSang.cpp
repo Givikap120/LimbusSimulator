@@ -8,15 +8,17 @@
 WCorpYiSang::WCorpYiSang(int passiveFromTurn) : passiveFromTurn(passiveFromTurn)
 {
 	name = "W Corp Yi Sang";
+	affinities = { Sin::Sloth, Sin::Gluttony, Sin::Gloom };
+	counterAffinity = Sin::Gloom;
 	minSpeedBase = 3;
 	maxSpeedBase = 7;
 }
 
-void WCorpYiSang::handleTurnStart()
+bool WCorpYiSang::planEgo()
 {
-	++turn;
-	if (turn == passiveFromTurn) inflictEffect<RamblingMan>();
-	Identity::handleTurnStart();
+	if (passiveFromTurn <= 0 || getTurn() < passiveFromTurn - 1) return false;
+	if (getEffectCount(EffectId::RamblingMan)) return false;
+	return spendResources({ { Sin::Sloth, 3 }, { Sin::Gluttony, 3 } });
 }
 
 void WCorpYiSang::handleTurnEnd()
@@ -70,6 +72,13 @@ void WCorpYiSang::useCounter(Dummy* dummy)
 
 void WCorpYiSang::takeTurn(Dummy* dummy)
 {
+	if (castingEgo)
+	{
+		useEgo(25);
+		RamblingMan::cast(this, dummy);
+		return;
+	}
+
 	int charge = getEffectCount(EffectId::Charge);
 	auto priority = [charge](SkillId skill)
 	{
@@ -80,10 +89,4 @@ void WCorpYiSang::takeTurn(Dummy* dummy)
 
 	if (priority(skills.bottomSkill) >= priority(skills.topSkill)) useBottomSkill(dummy);
 	else useTopSkill(dummy);
-}
-
-void WCorpYiSang::reset()
-{
-	Identity::reset();
-	turn = 0;
 }

@@ -5,6 +5,8 @@
 class MaoOutis :
     public Heishou
 {
+	bool useEbonyStem;
+	bool planEgo() override;
 	bool usesCounter() const;
 
 protected:
@@ -15,7 +17,7 @@ protected:
 	void useCounter(Dummy* dummy) override;
 
 public:
-	MaoOutis();
+	explicit MaoOutis(bool useEbonyStem = false);
 
 	int plannedClashes() const override;
 	void takeTurn(Dummy* dummy) override;

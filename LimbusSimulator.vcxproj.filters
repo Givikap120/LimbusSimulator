@@ -39,6 +39,9 @@
     <ClCompile Include="Effects\DimensionShredder.cpp">
       <Filter>Source Files\Effects</Filter>
     </ClCompile>
+    <ClCompile Include="Effects\EgoEffects.cpp">
+      <Filter>Source Files\Effects</Filter>
+    </ClCompile>
     <ClCompile Include="Effects\Effect.cpp">
       <Filter>Source Files\Effects</Filter>
     </ClCompile>
@@ -135,6 +138,9 @@
       <Filter>Header Files\Effects</Filter>
     </ClInclude>
     <ClInclude Include="Effects\DimensionShredder.h">
+      <Filter>Header Files\Effects</Filter>
+    </ClInclude>
+    <ClInclude Include="Effects\EgoEffects.h">
       <Filter>Header Files\Effects</Filter>
     </ClInclude>
     <ClInclude Include="Effects\Effect.h">

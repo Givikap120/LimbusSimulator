@@ -8,6 +8,7 @@
 SiGregor::SiGregor()
 {
 	name = "Si Gregor";
+	affinities = { Sin::Pride, Sin::Gluttony, Sin::Envy };
 	minSpeedBase = 3;
 	maxSpeedBase = 7;
 }

@@ -21,7 +21,7 @@ class Dummy : public Unit
 	void onEffectApplied(EffectId id, int potency, int count, Identity* owner) override;
 
 public:
-	void takeAttack(Identity* source);
+	void takeAttack(Identity* source, int extraCountLoss = 0);
 
 	template <class T, class... Args>
 	void takeAttackAndInflictEffect(Identity* source, Args&&... args)

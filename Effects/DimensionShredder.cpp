@@ -1,12 +1,23 @@
 #include "DimensionShredder.h"
 #include "Charge.h"
 #include "Rupture.h"
-#include "../UnitsBase/Unit.h"
+#include "../UnitsBase/Identity.h"
 
 RamblingMan::RamblingMan()
 {
 	id = EffectId::RamblingMan;
 	count = 1;
+	nextTurn = true;
+}
+
+void RamblingMan::cast(Identity* source, Dummy* dummy)
+{
+	int charge = source->getEffectCount(EffectId::Charge);
+	if (charge) Charge::spend(source, charge);
+
+	dummy->takeAttack(source, 5);
+	if (charge) dummy->inflictEffect<DimensionalRift>(source, 5);
+	source->inflictEffect<RamblingMan>();
 }
 
 void RamblingMan::triggerOnTurnStart(Unit* source)

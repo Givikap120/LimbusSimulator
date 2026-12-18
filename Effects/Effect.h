@@ -19,6 +19,8 @@ enum class EffectId
 	Charge,
 	DimensionalRift,
 	RamblingMan,
+	EbonyStem,
+	Hollow,
 	Shadowskulk,
 	StriderWu,
 	Linebreaker,

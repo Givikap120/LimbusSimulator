@@ -11,16 +11,19 @@ class Simulation
 	std::vector<std::unique_ptr<Identity>> idsStorage;
 	Dummy dummy;
 
-    std::vector<Identity*> getIds();
+	Resources startingResources;
+	Resources resources;
+	std::vector<Identity*> getIds();
 
-	void runTurn();
+	void runTurn(int turn);
 
 public:
-	Simulation(std::vector<std::unique_ptr<Identity>> ids)
-		: idsStorage(std::move(ids))
+	Simulation(std::vector<std::unique_ptr<Identity>> ids, Resources initial = {})
+		: idsStorage(std::move(ids)), startingResources(std::move(initial))
 	{
 	}
 
+	const Resources& getResources() const { return resources; }
 	const Dummy& getDummy() const { return dummy; }
 	void run(int turns, int batches);
 };

@@ -1,5 +1,30 @@
 #include "Identity.h"
 
+void Identity::beginTurn(int number, Resources& pool)
+{
+	turn = number;
+	resources = &pool;
+	handleTurnStart();
+	castingEgo = planEgo();
+}
+
+bool Identity::spendResources(const Resources& cost)
+{
+	for (auto [sin, amount] : cost)
+		if ((*resources)[sin] < amount) return false;
+
+	for (auto [sin, amount] : cost)
+		(*resources)[sin] -= amount;
+	return true;
+}
+
+void Identity::useEgo(int spCost)
+{
+	changeSP(-spCost);
+	resolveClash();
+	skills.removeBottomSkill();
+}
+
 void Identity::changeSP(int amount)
 {
 	sp = std::clamp(sp + amount, -45, 45);
@@ -29,7 +54,9 @@ void Identity::initSpeed()
 
 void Identity::useSkill(SkillId skillId, Dummy* dummy)
 {
-	if (skillId != SkillId::SkillNone) resolveClash();
+	if (skillId == SkillId::SkillNone) return;
+	resolveClash();
+	++(*resources)[affinities[static_cast<int>(skillId) - 1]];
 
 	switch (skillId)
 	{
@@ -69,6 +96,7 @@ void Identity::useBottomSkillAsCounter(Dummy* dummy, int reservedClashes)
 	{
 		usingCounter = true;
 		resolveClash();
+		++(*resources)[counterAffinity];
 		useCounter(dummy);
 		usingCounter = false;
 		++counterUsed;
@@ -79,6 +107,8 @@ void Identity::useBottomSkillAsCounter(Dummy* dummy, int reservedClashes)
 void Identity::reset()
 {
 	resetEffects();
+	turn = 0;
+	castingEgo = false;
 	sp = 0;
 	unopposed = false;
 	remainingClashes = 0;

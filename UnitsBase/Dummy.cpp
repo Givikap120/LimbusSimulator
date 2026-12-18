@@ -1,4 +1,5 @@
 #include "Dummy.h"
+#include "../Effects/Rupture.h"
 #include "Identity.h"
 
 void Dummy::onEffectApplied(EffectId id, int potency, int count, Identity* owner)
@@ -30,7 +31,7 @@ void Dummy::notifyEffectReduced(EffectId effect, int amount)
 			status->onEffectReduced(effect, amount);
 }
 
-void Dummy::takeAttack(Identity* source)
+void Dummy::takeAttack(Identity* source, int extraCountLoss)
 {
 	source->triggerEffectsOnAttack(this);
 	// Only a stack already present when the coin lands can proc.
@@ -38,9 +39,10 @@ void Dummy::takeAttack(Identity* source)
 	if (count > 0) ++ruptureProcs[source];
 
 	triggerEffectsOnHit(source);
+	if (extraCountLoss) Rupture::reduce(this, extraCountLoss);
 
 	// Check before the same coin can start a new stack.
-	if (count == 1 && getEffectCount(EffectId::Rupture) == 0) ++ruptureBreaks;
+	if (count > 0 && getEffectCount(EffectId::Rupture) == 0) ++ruptureBreaks;
 
 	for (auto& [id, effect] : source->effects)
 		effect->triggerAfterHit(source, this);

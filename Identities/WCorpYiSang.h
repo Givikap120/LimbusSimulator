@@ -4,7 +4,6 @@
 
 class WCorpYiSang : public Identity
 {
-	int turn = 0;
 	int passiveFromTurn;
 
 protected:
@@ -15,8 +14,7 @@ protected:
 
 public:
 	explicit WCorpYiSang(int passiveFromTurn = 4);
-	void handleTurnStart() override;
+	bool planEgo() override;
 	void handleTurnEnd() override;
 	void takeTurn(Dummy* dummy) override;
-	void reset() override;
 };

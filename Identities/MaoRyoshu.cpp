@@ -8,6 +8,7 @@
 MaoRyoshu::MaoRyoshu()
 {
 	name = "Mao Ryoshu";
+	affinities = { Sin::Lust, Sin::Gluttony, Sin::Pride };
 	minSpeedBase = 4;
 	maxSpeedBase = 7;
 }

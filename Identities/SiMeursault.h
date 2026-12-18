@@ -4,6 +4,8 @@
 
 class SiMeursault : public Heishou
 {
+	bool useHollow;
+	bool planEgo() override;
 	std::vector<Identity*> siAllies;
 	void useMortalFlurry(Dummy* dummy);
 
@@ -14,7 +16,7 @@ protected:
 	void useCounter(Dummy* dummy) override;
 
 public:
-	SiMeursault();
+	explicit SiMeursault(bool useHollow = true);
 	void setupTeam(const std::vector<Identity*>& ids) override;
 	void takeTurn(Dummy* dummy) override;
 	void handleTurnEnd() override;

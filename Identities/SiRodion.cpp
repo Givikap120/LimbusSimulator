@@ -8,6 +8,7 @@
 SiRodion::SiRodion()
 {
 	name = "Si Rodion";
+	affinities = { Sin::Envy, Sin::Gluttony, Sin::Gloom };
 	minSpeedBase = 3;
 	maxSpeedBase = 7;
 }

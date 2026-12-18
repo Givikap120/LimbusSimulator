@@ -7,7 +7,6 @@ class MaoOutis;
 class MaoFaust : public Heishou
 {
 	const MaoOutis* outis = nullptr;
-	int turns = 0;
 	void useSkill3(Dummy* dummy, bool enhanced);
 
 protected:
@@ -23,5 +22,4 @@ public:
 	int plannedClashes() const override;
 	void takeTurn(Dummy* dummy) override;
 	void handleTurnEnd() override;
-	void reset() override;
 };

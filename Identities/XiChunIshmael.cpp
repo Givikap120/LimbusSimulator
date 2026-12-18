@@ -10,6 +10,8 @@ XiChunIshmael::XiChunIshmael(bool hasTearsOfTheTarnishedBloodEgo, double probabi
 	probabilityOfHigherOffenceLevel(probabilityOfHigherOffenceLevel)
 {
 	name = "Xi Chun Ishmael";
+	affinities = { Sin::Gloom, Sin::Gluttony, Sin::Envy };
+	counterAffinity = Sin::Gloom;
 	minSpeedBase = 3;
 	maxSpeedBase = 7;
 }

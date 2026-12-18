@@ -10,7 +10,7 @@ class WuYiSang : public Heishou
 	XiChunIshmael* ishmael = nullptr;
 	Linebreaker* linebreaker = nullptr;
 	int passiveFromTurn;
-	int turn = 0;
+	int startingCharge;
 
 	void startAttack(Dummy* dummy);
 
@@ -21,9 +21,9 @@ protected:
 	void useCounter(Dummy* dummy) override;
 
 public:
-	explicit WuYiSang(int passiveFromTurn = 4);
+	explicit WuYiSang(int passiveFromTurn = 4, int startingCharge = 0);
 	void setupTeam(const std::vector<Identity*>& ids) override;
 	void reset() override;
-	void handleTurnStart() override;
+	bool planEgo() override;
 	void takeTurn(Dummy* dummy) override;
 };
